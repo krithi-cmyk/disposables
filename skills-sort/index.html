@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Five skills sort</title>
+<meta name="claude:search" content="A short sorting activity: drag or tap 15 everyday inner-voice sentences into five skill columns (critical thinking, adaptability, self-awareness, collaboration, reflective learning) and see your own score. A presenter view turns pasted chat scores into a spread of results for the whole room. Bright plum, pink, teal and yellow cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3a0f3a;--berry:#871e57;--pink:#e8327c;--blush:#fed2e3;--yellow:#fed45c;--orange:#ff6b3d;--teal:#0f5e63;--mint:#a8ebda;--cream:#fef4ea;
+color-scheme:light dark;--bg:light-dark(#fef4ea,#2a0b2a);--ink:light-dark(#3a0f3a,#fef4ea);--soft:light-dark(#623d5e,#d9bfd3);--card:light-dark(#fff,#3a0f3a);--line:light-dark(#ead8cc,#55285a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.45 'Bricolage Grotesque',system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+button{font:inherit;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:10px 18px;color:inherit;background:none}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.btn{background:var(--pink);color:#fff;font-weight:700;font-size:18px;padding:14px 26px}
+.ghost{border:2px solid var(--line);font-weight:600}
+.wrap{max-width:1240px;margin:0 auto;padding:20px 16px 40px}
+[hidden]{display:none!important}
+
+/* intro */
+#intro{min-height:100svh;display:grid;place-items:center;background:var(--plum);color:var(--cream);padding:24px}
+#intro .in{max-width:620px;display:grid;gap:22px}
+#intro h1{font-size:clamp(34px,7vw,52px);line-height:1.05;font-weight:800}
+#intro p{font-size:18px;color:var(--blush)}
+.chips5{display:flex;flex-wrap:wrap;gap:8px}
+.chips5 span{padding:6px 12px;border-radius:99px;font-weight:700;font-size:14px;color:var(--plum)}
+
+/* sort */
+#sort .top{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 0 14px;display:grid;gap:10px}
+.bar{display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;color:var(--soft)}
+.prog{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;background:var(--pink);width:0;transition:width .3s}
+#card{background:var(--yellow);color:var(--plum);border-radius:22px;padding:22px 22px 18px;font-size:clamp(22px,5vw,34px);font-weight:800;line-height:1.15;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;box-shadow:0 6px 0 var(--orange);display:grid;gap:10px;min-height:120px;align-content:center}
+#card small{font-size:13px;font-weight:600;color:var(--berry)}
+#card.drag{opacity:.35}
+#ghost{position:fixed;left:0;top:0;z-index:50;pointer-events:none;background:var(--yellow);color:var(--plum);border-radius:18px;padding:14px 18px;font-weight:800;font-size:18px;max-width:300px;box-shadow:0 12px 30px #0005;transform:rotate(-3deg)}
+#cols{display:grid;gap:10px;margin-top:6px}
+@media(min-width:900px){#cols{grid-template-columns:repeat(5,minmax(0,1fr))}.col{min-height:300px;align-content:start}}
+.col{border-radius:18px;padding:12px;display:grid;gap:8px;border:3px solid transparent;transition:transform .15s,border-color .15s;color:var(--cream)}
+.col.hot{border-color:var(--yellow);transform:scale(1.02)}
+.col header{display:flex;gap:10px;align-items:baseline;justify-content:space-between;background:none;padding:0;min-height:0;text-align:left;width:100%}
+.col b{font-size:18px;font-weight:800}
+.col em{font-style:normal;font-size:13px;opacity:.85}
+.col .n{font-size:14px;font-weight:800;background:#ffffff30;border-radius:99px;padding:2px 10px;flex:none}
+.placed{display:flex;flex-wrap:wrap;gap:6px}
+.placed button{min-height:36px;padding:6px 10px;border-radius:10px;background:#ffffffe6;color:var(--plum);font-size:13px;font-weight:600;text-align:left;line-height:1.25}
+.k0{background:var(--teal)}.k1{background:var(--orange)}.k2{background:var(--pink)}.k3{background:var(--berry)}.k4{background:#b8860b}
+.d0{background:var(--mint)}.d1{background:#ffc2a8}.d2{background:var(--blush)}.d3{background:#f0b3d3}.d4{background:var(--yellow)}
+.hint{font-size:14px;color:var(--soft)}
+#doneRow{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+
+/* result */
+#result .hero{background:var(--plum);color:var(--cream);border-radius:26px;padding:26px 22px;display:grid;gap:8px}
+.score{font-size:clamp(64px,16vw,120px);font-weight:800;line-height:.9;color:var(--yellow)}
+.score span{font-size:.4em;color:var(--blush)}
+.rows{display:grid;gap:10px;margin:22px 0}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.row b{font-weight:800}.row small{display:block;color:var(--soft);font-size:14px}
+.dots{display:flex;gap:6px}.dots i{width:18px;height:18px;border-radius:50%;border:2px solid currentColor;opacity:.35}.dots i.on{opacity:1;background:currentColor}
+.c0{color:var(--teal)}.c1{color:var(--orange)}.c2{color:var(--pink)}.c3{color:var(--berry)}.c4{color:#b8860b}
+:root[data-theme=dark] .c0{color:var(--mint)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .c0{color:var(--mint)}}
+h2{font-size:24px;font-weight:800;line-height:1.1;margin:26px 0 12px}
+.diff{display:grid;gap:8px}
+.diff div{padding:12px 14px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+.diff q{font-weight:700;display:block;margin-bottom:4px}
+.diff span{font-size:14px;color:var(--soft)}
+.code{display:flex;gap:10px;flex-wrap:wrap;align-items:center;background:var(--yellow);color:var(--plum);border-radius:18px;padding:16px 18px;margin-top:18px}
+.code p{flex:1 1 200px;font-weight:700}
+.code output{display:block;font-size:30px;font-weight:800;letter-spacing:.02em}
+.code button{background:var(--plum);color:var(--cream);font-weight:700}
+.ai{margin-top:26px;font-size:15px;color:var(--soft);border-top:2px solid var(--line);padding-top:14px}
+
+/* host */
+#host{min-height:100svh;background:var(--plum);color:var(--cream)}
+#host .wrap{display:grid;gap:22px}
+#host h1{font-size:clamp(32px,4vw,52px);font-weight:800;line-height:1.05}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.stat{background:#ffffff12;border-radius:18px;padding:16px 18px}
+.stat b{display:block;font-size:clamp(40px,5vw,64px);font-weight:800;line-height:1;color:var(--yellow)}
+.stat span{font-size:15px;color:var(--blush)}
+.panels{display:grid;gap:18px}
+@media(min-width:900px){.panels{grid-template-columns:3fr 2fr}}
+.panel{background:#ffffff10;border-radius:22px;padding:18px}
+.panel h3{margin:0 0 12px;font-size:18px;font-weight:800;color:var(--mint)}
+#hist{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));gap:4px;align-items:end;height:240px}
+#hist div{display:grid;align-content:end;gap:4px;height:100%;text-align:center;font-size:12px;font-weight:700}
+#hist i{display:block;background:var(--pink);border-radius:6px 6px 2px 2px;min-height:2px;transition:height .4s}
+#hist div.mid i{background:var(--yellow)}
+#hist u{text-decoration:none;color:var(--blush)}
+.sk{display:grid;gap:12px}
+.sk div{display:grid;gap:4px}
+.sk p{display:flex;justify-content:space-between;font-weight:700}
+.sk s{display:block;height:14px;border-radius:9px;background:#ffffff20;overflow:hidden;text-decoration:none}
+.sk s i{display:block;height:100%;border-radius:9px;transition:width .4s}
+#aiOut{font-size:clamp(18px,2vw,24px);font-weight:700;line-height:1.3;color:var(--cream)}
+#aiOut:empty{display:none}
+.lab{font-size:13px;color:var(--blush)}
+textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid #ffffff30;background:#00000025;color:var(--cream);font:16px/1.4 system-ui,sans-serif;padding:12px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.ctl .ghost{border-color:#ffffff40}
+#host .btn{background:var(--yellow);color:var(--plum)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script src="supabase-2.119.2.js"></script>
+<script>window.DD_CFG={url:'https://ezjxrycqdiysjuesgmhe.supabase.co',key:'sb_publishable_tSYfsgZl0T-98EF54ZXN-Q_H9W-UQ6J'};</script>
+</head>
+<body>
+
+<section id="intro">
+  <div class="in">
+    <h1>Things we say in our heads</h1>
+    <p>15 sentences. 5 skills. Drag each sentence into the skill it belongs to, or tap the skill. About two minutes. No names. Only your anonymous score goes to the big screen.</p>
+    <div class="chips5" id="introChips"></div>
+    <div><button class="btn" id="start">Start sorting</button></div>
+  </div>
+</section>
+
+<section id="sort" hidden>
+  <div class="wrap">
+    <div class="top">
+      <div class="bar"><span id="count">1 of 15</span><div class="prog"><i id="progI"></i></div><button class="ghost" id="undo" disabled>Undo</button></div>
+      <div id="card" role="group" aria-live="polite"></div>
+      <p class="hint" id="hint">Drag the card into a skill, or tap a skill. Tap a placed sentence to move it back.</p>
+      <div id="doneRow" hidden><button class="btn" id="see">See my score</button><span class="hint">You can still move sentences before you check.</span></div>
+    </div>
+    <div id="cols"></div>
+  </div>
+</section>
+
+<section id="result" hidden>
+  <div class="wrap">
+    <div class="hero">
+      <p>You sorted</p>
+      <p class="score" id="score"></p>
+      <p id="verdict"></p>
+    </div>
+    <div class="code">
+      <p id="sent">Sending your score to the big screen…</p><p id="fall" hidden>Could not send it. Type this in the chat instead:<output id="code"></output></p>
+      <button id="copy" hidden>Copy</button>
+    </div>
+    <h2>Skill by skill</h2>
+    <div class="rows" id="rows"></div>
+    <div id="diffWrap">
+      <h2>Where you and we differed</h2>
+      <div class="diff" id="diff"></div>
+    </div>
+    <p class="ai">This sorter was built with AI in one evening. Knowing which sentence a moment needs still took you.</p>
+  </div>
+</section>
+
+<section id="host" hidden>
+  <div class="wrap">
+    <h1>How the room sorted <span class="lab" id="live" style="font-size:16px;vertical-align:middle"></span></h1>
+    <div class="stats">
+      <div class="stat"><b id="hN">0</b><span>people shared a score</span></div>
+      <div class="stat"><b id="hMid">–</b><span>middle score out of 15</span></div>
+      <div class="stat"><b id="hRange">–</b><span>lowest to highest</span></div>
+    </div>
+    <div class="panels">
+      <div class="panel"><h3>Scores out of 15</h3><div id="hist"></div></div>
+      <div class="panel"><h3>Sorted the way we do, by skill</h3><div class="sk" id="hSk"></div><p class="lab" id="hSkN"></p></div>
+    </div>
+    <div class="panel">
+      <h3>Backup: paste the chat here</h3>
+      <textarea id="paste" placeholder="Select all chat messages in the call, copy, and paste them here. Scores like 11 (3-2-2-2-2) or just 11 are counted."></textarea>
+      <div class="ctl" style="margin-top:10px"><button class="btn" id="read">Count scores</button><button class="ghost" id="demo">Rehearsal data</button><button class="ghost" id="clear">Start fresh</button><span class="lab" id="hMsg"></span></div>
+    <div class="panel" id="hardP" hidden><h3>The sentence the room split on most</h3><p id="hard" style="font-size:clamp(22px,3vw,34px);font-weight:800;line-height:1.15"></p><p class="lab" id="hardN"></p></div>
+    <div class="panel" id="aiPanel" hidden>
+      <p class="lab" id="aiLab" hidden>Read by Claude, live, from the chat</p>
+      <p id="aiOut"></p>
+      <div class="ctl" style="margin-top:12px"><button class="btn" id="aiBtn" hidden>Ask AI what the room shows</button><span class="lab" id="aiErr"></span></div>
+    </div>
+  </div>
+</section>
+
+<div id="ghost" hidden></div>
+
+<script>
+{
+const SK=[
+ {n:'Critical thinking',q:'Why?'},
+ {n:'Adaptability',q:'What if?'},
+ {n:'Self-awareness',q:'What is happening in me?'},
+ {n:'Collaboration',q:'How do we work together?'},
+ {n:'Reflective learning',q:'What can I learn?'}];
+const S=[
+ ['Wait, is that true?',0],['Okay. Plan B.',1],['Why am I this annoyed?',2],['Help me understand why you see it differently.',3],['Next time, I’ll start earlier.',4],
+ ['Who says so, and how do they know?',0],['That didn’t work. Let me try it another way.',1],['I’m not ready to answer yet. Let me take a breath.',2],['Who else should be part of this?',3],['What went wrong, and what was in my control?',4],
+ ['What’s missing from this picture?',0],['What if this doesn’t happen on time?',1],['I always get defensive when this topic comes up.',2],['What matters most to you here?',3],['That worked. Let me remember why.',4]];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const show=id=>{for(const s of ['intro','sort','result','host'])$(s).hidden=s!==id;window.scrollTo(0,0)};
+
+const CFG=window.DD_CFG||{};let sb=null;
+try{if(window.supabase&&CFG.url&&!/PASTE/.test(CFG.url))sb=supabase.createClient(CFG.url,CFG.key,{auth:{persistSession:false}})}catch(e){}
+/* ---------- attendee ---------- */
+let queue=[],place={},hist=[];
+$('introChips').innerHTML=SK.map((k,i)=>`<span class="d${i}">${k.n}</span>`).join('');
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function startSort(){queue=shuffle(S.map((_,i)=>i));place={};hist=[];show('sort');render()}
+$('start').onclick=startSort;
+
+function render(){
+ const done=15-queue.length;
+ $('count').textContent=queue.length?`${done+1} of 15`:'All 15 placed';
+ $('progI').style.width=(done/15*100)+'%';
+ $('undo').disabled=!hist.length;
+ const c=$('card');
+ if(queue.length){c.hidden=false;c.innerHTML=`<small>Which skill is this?</small>“${esc(S[queue[0]][0])}”`;c.setAttribute('aria-label','Sentence: '+S[queue[0]][0])}
+ else c.hidden=true;
+ $('hint').hidden=!queue.length;$('doneRow').hidden=!!queue.length;
+ $('cols').innerHTML=SK.map((k,i)=>{
+  const mine=Object.keys(place).filter(s=>place[s]===i);
+  return `<div class="col k${i}" data-k="${i}"><header role="button" tabindex="0" data-k="${i}" aria-label="Put in ${k.n}"><span><b>${k.n}</b><br><em>${k.q}</em></span><span class="n">${mine.length}</span></header><div class="placed">${mine.map(s=>`<button data-s="${s}" aria-label="Move back: ${esc(S[s][0])}">${esc(S[s][0])}</button>`).join('')}</div></div>`}).join('');
+}
+function drop(k){if(!queue.length)return;const s=queue.shift();place[s]=k;hist.push(s);render()}
+function unplace(s){s=+s;delete place[s];hist=hist.filter(h=>h!==s);queue.unshift(s);render();window.scrollTo({top:0,behavior:'smooth'})}
+$('cols').addEventListener('click',e=>{
+ const b=e.target.closest('.placed button');if(b)return unplace(b.dataset.s);
+ const col=e.target.closest('.col');if(col&&queue.length)drop(+col.dataset.k);
+});
+$('cols').addEventListener('keydown',e=>{const h=e.target.closest('header');if(h&&(e.key==='Enter'||e.key===' ')){e.preventDefault();drop(+h.dataset.k)}});
+$('undo').onclick=()=>{if(hist.length)unplace(hist[hist.length-1])};
+document.addEventListener('keydown',e=>{if(!$('sort').hidden&&/^[1-5]$/.test(e.key)&&!e.target.closest('header'))drop(+e.key-1)});
+
+/* drag */
+let drag=null;
+const card=$('card'),ghost=$('ghost');
+card.addEventListener('pointerdown',e=>{if(!queue.length)return;drag={x:e.clientX,y:e.clientY,on:false,id:e.pointerId};card.setPointerCapture(e.pointerId)});
+card.addEventListener('pointermove',e=>{
+ if(!drag)return;
+ if(!drag.on&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)>8){drag.on=true;ghost.textContent='“'+S[queue[0]][0]+'”';ghost.hidden=false;card.classList.add('drag')}
+ if(!drag.on)return;
+ ghost.style.transform=`translate(${e.clientX-40}px,${e.clientY-30}px) rotate(-3deg)`;
+ for(const c of document.querySelectorAll('.col'))c.classList.remove('hot');
+ const el=document.elementFromPoint(e.clientX,e.clientY);const col=el&&el.closest('.col');if(col)col.classList.add('hot');
+ if(e.clientY>innerHeight-60)window.scrollBy(0,14);
+});
+function endDrag(e){
+ if(!drag)return;const was=drag.on;drag=null;ghost.hidden=true;card.classList.remove('drag');
+ for(const c of document.querySelectorAll('.col'))c.classList.remove('hot');
+ if(!was)return;const el=document.elementFromPoint(e.clientX,e.clientY);const col=el&&el.closest('.col');if(col)drop(+col.dataset.k);
+}
+card.addEventListener('pointerup',endDrag);card.addEventListener('pointercancel',endDrag);
+
+/* result */
+$('see').onclick=()=>{
+ const per=SK.map(()=>0),miss=[];
+ for(let s=0;s<15;s++){if(place[s]===S[s][1])per[S[s][1]]++;else miss.push(s)}
+ const t=per.reduce((a,b)=>a+b,0);
+ $('score').innerHTML=`${t}<span> / 15</span>`;
+ $('verdict').textContent=t>=13?'the way we sort them. You already hear these skills clearly.':t>=9?'the way we sort them. Familiar skills, and less obvious than we think.':'the way we sort them. These skills are everywhere, and they rarely get named.';
+ $('code').textContent=`${t} (${per.join('-')})`;
+ $('rows').innerHTML=SK.map((k,i)=>`<div class="row"><div><b>${k.n}</b><small>${k.q}</small></div><div class="dots c${i}">${[0,1,2].map(j=>`<i class="${j<per[i]?'on':''}"></i>`).join('')}</div></div>`).join('');
+ $('diffWrap').hidden=!miss.length;
+ $('diff').innerHTML=miss.map(s=>`<div><q>${esc(S[s][0])}</q><span>You chose ${SK[place[s]].n}. We put it under <b class="c${S[s][1]}">${SK[S[s][1]].n}</b>.</span></div>`).join('');
+ show('result');
+ send(t,per);
+};
+let sentOnce=false;
+async function send(t,per){
+ const fail=()=>{$('sent').hidden=true;$('fall').hidden=false;$('copy').hidden=false};
+ if(sentOnce){$('sent').textContent='Your score is on the big screen.';return}
+ if(!sb)return fail();
+ const placed=Array.from({length:15},(_,s)=>place[s]);
+ try{const {error}=await sb.from('sort_scores').insert({total:t,per_skill:per,placed});if(error)throw error;sentOnce=true;$('sent').textContent='Your score is on the big screen.'}
+ catch(e){fail()}
+}
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Type it in'}};
+
+/* ---------- presenter ---------- */
+let data=[],live=[],pasted=[];
+const since=()=>{try{return localStorage.getItem('dd_since')||'1970-01-01'}catch(e){return '1970-01-01'}};
+const merge=()=>{data=live.concat(pasted);drawHost()};
+function parse(txt){
+ const out=[];
+ for(const line of txt.split(/\r?\n/)){
+  const m=line.match(/(?:^|\D)(1[0-5]|\d)\s*\(\s*([0-3])\s*-\s*([0-3])\s*-\s*([0-3])\s*-\s*([0-3])\s*-\s*([0-3])\s*\)/);
+  if(m){const k=m.slice(2,7).map(Number),t=+m[1];if(k.reduce((a,b)=>a+b,0)===t){out.push({t,k});continue}}
+  const n=line.trim().match(/^(?:[^\d\s][^:]*:\s*)?(1[0-5]|\d)(?:\s*\/\s*15)?\s*$/);
+  if(n)out.push({t:+n[1],k:null});
+ }
+ return out;
+}
+function drawHost(){
+ const N=data.length,ts=data.map(d=>d.t).sort((a,b)=>a-b);
+ $('hN').textContent=N;
+ const mid=N?ts[Math.floor((N-1)/2)]:null;
+ $('hMid').textContent=N?mid:'–';
+ $('hRange').textContent=N?`${ts[0]}–${ts[N-1]}`:'–';
+ const c=Array(16).fill(0);ts.forEach(t=>c[t]++);const mx=Math.max(1,...c);
+ $('hist').innerHTML=c.map((v,i)=>`<div class="${i===mid?'mid':''}"><span>${v||''}</span><i style="height:${v/mx*190}px"></i><u>${i}</u></div>`).join('');
+ const full=data.filter(d=>d.k),cols=['var(--mint)','var(--orange)','var(--pink)','#f0b3d3','var(--yellow)'];
+ $('hSk').innerHTML=SK.map((k,i)=>{const p=full.length?Math.round(full.reduce((a,d)=>a+d.k[i],0)/(full.length*3)*100):0;return `<div><p><span>${k.n}</span><span>${full.length?p+'%':'–'}</span></p><s><i style="width:${p}%;background:${cols[i]}"></i></s></div>`}).join('');
+ const pl=data.filter(d=>d.p);$('hardP').hidden=pl.length<3;
+ if(pl.length>=3){let best=null;S.forEach((x,i)=>{const ok=pl.filter(d=>d.p[i]===x[1]).length/pl.length;if(!best||ok<best.ok)best={i,ok}});const alt=SK.map((_,k)=>pl.filter(d=>d.p[best.i]===k).length);const top=alt.map((v,k)=>[v,k]).filter(a=>a[1]!==S[best.i][1]).sort((a,b)=>b[0]-a[0])[0];$('hard').textContent='“'+S[best.i][0]+'”';$('hardN').textContent=`${Math.round(best.ok*100)}% put it under ${SK[S[best.i][1]].n}. ${Math.round(top[0]/pl.length*100)}% chose ${SK[top[1]].n}.`}
+ $('hSkN').textContent=full.length?`From ${full.length} people.`:'Skill bars fill as scores arrive.';
+}
+$('read').onclick=()=>{pasted=parse($('paste').value);merge();$('hMsg').textContent=pasted.length?`Added ${pasted.length} scores from the chat.`:'No scores found in the chat.';$('aiOut').textContent='';$('aiLab').hidden=true;drawHost()};
+$('clear').onclick=()=>{$('paste').value='';pasted=[];live=[];try{localStorage.setItem('dd_since',new Date().toISOString())}catch(e){}merge();$('hMsg').textContent='';$('aiOut').textContent='';$('aiLab').hidden=true};
+$('demo').onclick=()=>{
+ const lines=[];const w=[.82,.72,.55,.66,.6];
+ for(let p=0;p<48;p++){const k=w.map(x=>[0,1,2].filter(()=>Math.random()<x).length);lines.push(`Guest ${p+1}: ${k.reduce((a,b)=>a+b,0)} (${k.join('-')})`)}
+ $('paste').value=lines.join('\n');$('read').click();$('hMsg').textContent='Rehearsal data, made up. Clear it before the live run.';
+};
+
+let sample=null;
+async function aiRead(){
+ if(!data.length){$('aiErr').textContent='Count some scores first.';return}
+ const full=data.filter(d=>d.k);
+ const per=SK.map((k,i)=>({skill:k.n,percentSortedAsExpected:full.length?Math.round(full.reduce((a,d)=>a+d.k[i],0)/(full.length*3)*100):null}));
+ const ts=data.map(d=>d.t).sort((a,b)=>a-b);
+ const prompt=`You are helping a speaker at a live webinar for college leaders and students in Tamil Nadu. The audience just sorted 15 everyday inner-voice sentences (3 per skill) into five skills: critical thinking, adaptability, self-awareness, collaboration, reflective learning. Here are the room's results.
+People: ${data.length}. Scores out of 15, sorted: ${ts.join(', ')}.
+Per skill, share of sentences sorted as expected: ${JSON.stringify(per)}.
+Write what the speaker can say out loud next, in two short plain sentences (under 45 words in all). Name the skill the room found easiest and the one it found hardest, if the data shows them. Warm, specific, no jargon, no em dashes, no exclamation marks. The point to land: these skills are familiar, and less obvious than we think. Return JSON: {"say": "..."}`;
+ $('aiBtn').disabled=true;$('aiErr').textContent='Reading the room…';
+ try{const r=await sample.json(prompt,{modelTier:'quick'});const t=r&&typeof r.say==='string'?r.say:'';$('aiOut').textContent=t;$('aiLab').hidden=!t;$('aiErr').textContent=t?'':'No answer this time. The charts above still tell the story.'}
+ catch(e){$('aiErr').textContent=e&&e.code==='not_granted'?'AI is not available on this screen.':'AI did not answer. The charts above still tell the story.';if(e&&e.code==='not_granted'){$('aiBtn').hidden=true}}
+ $('aiBtn').disabled=false;
+}
+$('aiBtn').onclick=aiRead;
+
+function route(){
+ if(location.hash==='#host'){show('host');drawHost();startLive();
+  if(!sample&&window.claude&&claude.use)claude.use('sample').then(s=>{sample=s;$('aiBtn').hidden=!s;$('aiPanel').hidden=!s}).catch(()=>{});
+ } else if(!$('host').hidden){show('intro')}
+}
+let liveOn=false;
+const toRow=r=>({t:r.total,k:r.per_skill,p:r.placed,id:r.id});
+async function startLive(){
+ if(liveOn)return;liveOn=true;
+ if(!sb){$('live').textContent='Not connected. Use the chat backup.';return}
+ $('live').textContent='Connecting…';
+ const seen=new Set();
+ const add=r=>{if(seen.has(r.id)||r.created_at<since())return;seen.add(r.id);live.push(toRow(r))};
+ const load=async()=>{const {data:rows,error}=await sb.from('sort_scores').select('*').gte('created_at',since()).order('id').limit(2000);if(!error){rows.forEach(add);merge()}return !error};
+ sb.channel('scores').on('postgres_changes',{event:'INSERT',schema:'public',table:'sort_scores'},p=>{add(p.new);merge()}).subscribe(st=>{$('live').textContent=st==='SUBSCRIBED'?'● Live':'Reconnecting…'});
+ await load();setInterval(load,8000);
+}
+addEventListener('hashchange',route);route();
+}
+</script>
+</body>
+</html>
