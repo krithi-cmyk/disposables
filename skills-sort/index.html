@@ -136,7 +136,7 @@ textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid #ffffff
 <section id="result" hidden>
   <div class="wrap">
     <div class="hero">
-      <p>You sorted</p>
+      <p>Your score</p>
       <p class="score" id="score"></p>
       <p id="verdict"></p>
     </div>
@@ -148,7 +148,7 @@ textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid #ffffff
     <h2>Skill by skill</h2>
     <div class="rows" id="rows"></div>
     <div id="diffWrap">
-      <h2>Where you and we differed</h2>
+      <h2>Ones to look at again</h2>
       <div class="diff" id="diff"></div>
     </div>
     <p class="ai">This sorter was built with AI in one evening. Knowing which sentence a moment needs still took you.</p>
@@ -165,7 +165,7 @@ textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid #ffffff
     </div>
     <div class="panels">
       <div class="panel"><h3>Scores out of 15</h3><div id="hist"></div></div>
-      <div class="panel"><h3>Sorted the way we do, by skill</h3><div class="sk" id="hSk"></div><p class="lab" id="hSkN"></p></div>
+      <div class="panel"><h3>Correct, by skill</h3><div class="sk" id="hSk"></div><p class="lab" id="hSkN"></p></div>
     </div>
     <div class="panel">
       <h3>Backup: paste the chat here</h3>
@@ -256,11 +256,11 @@ $('see').onclick=()=>{
  for(let s=0;s<15;s++){if(place[s]===S[s][1])per[S[s][1]]++;else miss.push(s)}
  const t=per.reduce((a,b)=>a+b,0);
  $('score').innerHTML=`${t}<span> / 15</span>`;
- $('verdict').textContent=t>=13?'the way we sort them. You already hear these skills clearly.':t>=9?'the way we sort them. Familiar skills, and less obvious than we think.':'the way we sort them. These skills are everywhere, and they rarely get named.';
+ $('verdict').textContent=t>=13?'correct. You already hear these skills clearly.':t>=9?'correct. Familiar skills, and less obvious than we think.':'correct. These skills are everywhere, and they rarely get named.';
  $('code').textContent=`${t} (${per.join('-')})`;
  $('rows').innerHTML=SK.map((k,i)=>`<div class="row"><div><b>${k.n}</b><small>${k.q}</small></div><div class="dots c${i}">${[0,1,2].map(j=>`<i class="${j<per[i]?'on':''}"></i>`).join('')}</div></div>`).join('');
  $('diffWrap').hidden=!miss.length;
- $('diff').innerHTML=miss.map(s=>`<div><q>${esc(S[s][0])}</q><span>You chose ${SK[place[s]].n}. We put it under <b class="c${S[s][1]}">${SK[S[s][1]].n}</b>.</span></div>`).join('');
+ $('diff').innerHTML=miss.map(s=>`<div><q>${esc(S[s][0])}</q><span>You chose ${SK[place[s]].n}. Answer: <b class="c${S[s][1]}">${SK[S[s][1]].n}</b>.</span></div>`).join('');
  show('result');
  send(t,per);
 };
@@ -300,7 +300,7 @@ function drawHost(){
  const full=data.filter(d=>d.k),cols=['var(--mint)','var(--orange)','var(--pink)','#f0b3d3','var(--yellow)'];
  $('hSk').innerHTML=SK.map((k,i)=>{const p=full.length?Math.round(full.reduce((a,d)=>a+d.k[i],0)/(full.length*3)*100):0;return `<div><p><span>${k.n}</span><span>${full.length?p+'%':'–'}</span></p><s><i style="width:${p}%;background:${cols[i]}"></i></s></div>`}).join('');
  const pl=data.filter(d=>d.p);$('hardP').hidden=pl.length<3;
- if(pl.length>=3){let best=null;S.forEach((x,i)=>{const ok=pl.filter(d=>d.p[i]===x[1]).length/pl.length;if(!best||ok<best.ok)best={i,ok}});const alt=SK.map((_,k)=>pl.filter(d=>d.p[best.i]===k).length);const top=alt.map((v,k)=>[v,k]).filter(a=>a[1]!==S[best.i][1]).sort((a,b)=>b[0]-a[0])[0];$('hard').textContent='“'+S[best.i][0]+'”';$('hardN').textContent=`${Math.round(best.ok*100)}% put it under ${SK[S[best.i][1]].n}. ${Math.round(top[0]/pl.length*100)}% chose ${SK[top[1]].n}.`}
+ if(pl.length>=3){let best=null;S.forEach((x,i)=>{const ok=pl.filter(d=>d.p[i]===x[1]).length/pl.length;if(!best||ok<best.ok)best={i,ok}});const alt=SK.map((_,k)=>pl.filter(d=>d.p[best.i]===k).length);const top=alt.map((v,k)=>[v,k]).filter(a=>a[1]!==S[best.i][1]).sort((a,b)=>b[0]-a[0])[0];$('hard').textContent='“'+S[best.i][0]+'”';$('hardN').textContent=`${Math.round(best.ok*100)}% got it right (${SK[S[best.i][1]].n}). ${Math.round(top[0]/pl.length*100)}% chose ${SK[top[1]].n}.`}
  $('hSkN').textContent=full.length?`From ${full.length} people.`:'Skill bars fill as scores arrive.';
 }
 $('read').onclick=()=>{pasted=parse($('paste').value);merge();$('hMsg').textContent=pasted.length?`Added ${pasted.length} scores from the chat.`:'No scores found in the chat.';$('aiOut').textContent='';$('aiLab').hidden=true;drawHost()};
@@ -319,7 +319,7 @@ async function aiRead(){
  const ts=data.map(d=>d.t).sort((a,b)=>a-b);
  const prompt=`You are helping a speaker at a live webinar for college leaders and students in Tamil Nadu. The audience just sorted 15 everyday inner-voice sentences (3 per skill) into five skills: critical thinking, adaptability, self-awareness, collaboration, reflective learning. Here are the room's results.
 People: ${data.length}. Scores out of 15, sorted: ${ts.join(', ')}.
-Per skill, share of sentences sorted as expected: ${JSON.stringify(per)}.
+Per skill, share of sentences correct: ${JSON.stringify(per)}.
 Write what the speaker can say out loud next, in two short plain sentences (under 45 words in all). Name the skill the room found easiest and the one it found hardest, if the data shows them. Warm, specific, no jargon, no em dashes, no exclamation marks. The point to land: these skills are familiar, and less obvious than we think. Return JSON: {"say": "..."}`;
  $('aiBtn').disabled=true;$('aiErr').textContent='Reading the room…';
  try{const r=await sample.json(prompt,{modelTier:'quick'});const t=r&&typeof r.say==='string'?r.say:'';$('aiOut').textContent=t;$('aiLab').hidden=!t;$('aiErr').textContent=t?'':'No answer this time. The charts above still tell the story.'}
