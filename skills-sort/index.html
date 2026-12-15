@@ -143,6 +143,7 @@ textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid #ffffff
     <div class="code">
       <p id="sent">Sending your score to the big screen…</p><p id="fall" hidden>Could not send it. Type this in the chat instead:<output id="code"></output></p>
       <button id="copy" hidden>Copy</button>
+      <p id="why" style="flex-basis:100%;font-size:12px;opacity:.7"></p>
     </div>
     <h2>Skill by skill</h2>
     <div class="rows" id="rows"></div>
@@ -270,7 +271,7 @@ async function send(t,per){
  if(!sb)return fail();
  const placed=Array.from({length:15},(_,s)=>place[s]);
  try{const {error}=await sb.from('sort_scores').insert({total:t,per_skill:per,placed});if(error)throw error;sentOnce=true;$('sent').textContent='Your score is on the big screen.'}
- catch(e){fail()}
+ catch(e){fail();$('why').textContent='Reason: '+((e&&(e.message||e.code))||'no connection')}
 }
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('code').textContent);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Type it in'}};
 
