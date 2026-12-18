@@ -9,199 +9,206 @@
 <meta property="og:description" content="Thursday 7 January 2027, 11:00 am IST, online. With Suresh Sambandam and Sujith Kumar.">
 <meta property="og:image" content="https://kissflow.com/hubfs/suresh-samantham-kissflow-ceo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--sand:#dacabf;--sand2:#cfbdb0;--paper:#efe3dc;--ink:#444242;--mute:#6b6461;--plum:#5e1a52;--rule:#44424233}
+:root{--walnut:#100904;--bark:#382416;--cork:#40372e;--drift:#6c5f51;--cream:#ffedd7;--ember:#dc5000;--g:18px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--sand);color:var(--ink);font:400 18px/1.55 'Hanken Grotesk','Helvetica Neue',Arial,sans-serif;letter-spacing:.03em}
-h1,h2,h3,p{margin:0;font-weight:400}
-a{color:var(--ink);text-underline-offset:5px}
-.lbl{font-size:12px;letter-spacing:.1em;text-transform:uppercase}
-.serif{font-family:'Instrument Serif',Georgia,serif;letter-spacing:0}
-.go{display:inline-flex;align-items:center;min-height:44px;font-size:16px;letter-spacing:.066em;text-decoration:none;border-bottom:1px solid var(--ink)}
-.go:hover{color:var(--plum);border-color:var(--plum)}
-:focus-visible{outline:2px solid var(--plum);outline-offset:3px}
+body{margin:0;background:var(--walnut);color:var(--cream);font:400 16px/1.26 'Instrument Sans','Helvetica Neue',Arial,sans-serif;font-feature-settings:"ss01" on}
+h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
+a{color:var(--cream)}
+.up{text-transform:uppercase;font-weight:500;letter-spacing:0}
+.t10{font-size:10px}.t12{font-size:12px}.t14{font-size:14px}.t18{font-size:18px;line-height:1}
+.body{font-size:clamp(20px,2vw,29px);line-height:1.26}
+.muted{color:#ffedd7a6}
+.dash{border:0;border-top:1px dashed var(--cork);margin:0}
+.link{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:6px;text-transform:uppercase;font-weight:500;font-size:14px}
+.pill{display:inline-flex;align-items:center;min-height:48px;background:var(--bark);color:var(--cream);border:0;border-radius:36px;padding:14px 24px;font:500 14px/1 'Instrument Sans',sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.ghost{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--cream);border-radius:22.5px;padding:10px 20px;text-transform:uppercase;font-weight:500;font-size:14px;text-decoration:none}
+:focus-visible{outline:1px dashed var(--cream);outline-offset:4px}
 
-.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 6vw;flex-wrap:wrap}
-.top span{font-size:20px;letter-spacing:.02em}
+nav.fix{position:fixed;inset:0 0 auto 0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;mix-blend-mode:normal}
+nav.fix .r{display:flex;gap:24px}
+nav.fix a{text-decoration:none}
+nav.fix a:hover{text-decoration:underline dashed;text-underline-offset:6px}
 
-.open{display:grid;grid-template-columns:1.25fr 1fr;min-height:min(86vh,820px);border-top:1px solid var(--rule)}
-.open .words{padding:72px 6vw;display:flex;flex-direction:column;justify-content:space-between;gap:48px}
-.open h1{font-size:clamp(48px,7.2vw,104px);line-height:.98}
-.open h1 i{color:var(--plum)}
-.open .sub{max-width:520px;color:var(--mute);margin-top:28px}
-.when{display:grid;grid-template-columns:repeat(3,auto);gap:10px 40px;justify-content:start;border-top:1px solid var(--rule);padding-top:22px}
-.when b{display:block;font-weight:400;font-size:22px}
-.duo{display:grid;grid-template-rows:1fr 1fr;background:var(--sand2)}
-.duo figure{margin:0;position:relative;overflow:hidden;border-left:1px solid var(--rule)}
-.duo figure+figure{border-top:1px solid var(--rule)}
-.duo img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.85)}
-.duo figcaption{position:absolute;left:0;bottom:0;background:var(--paper);padding:10px 16px}
-@media(max-width:860px){.open{grid-template-columns:1fr}.duo{grid-template-rows:none;grid-template-columns:1fr 1fr;height:62vw}.duo figure+figure{border-top:0}.when{grid-template-columns:1fr}}
+.hero{position:relative;height:100vh;min-height:640px;overflow:hidden;display:grid;grid-template-columns:1fr 1fr}
+.hero img{width:100%;height:100%;object-fit:cover;display:block;filter:sepia(.35) saturate(.8) contrast(1.05) brightness(.62)}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(180deg,#100904cc 0%,#10090433 35%,#10090400 55%,#100904e6 100%)}
+.hero h1{position:absolute;left:24px;top:84px;max-width:min(900px,80vw);font-size:clamp(40px,6.4vw,92px);line-height:.9;font-weight:500;text-transform:uppercase}
+.side{position:absolute;right:18px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap}
+.card{position:absolute;left:24px;bottom:24px;width:min(420px,calc(100% - 48px));background:#38241699;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-radius:12px;padding:24px;display:grid;gap:14px}
+.card dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:baseline}
+.card dt{font-size:10px;text-transform:uppercase;font-weight:500;color:#ffedd7a6}
+.card dd{font-size:18px;font-weight:500;text-transform:uppercase}
+.names{position:absolute;right:24px;bottom:24px;display:grid;gap:6px;text-align:right}
+@media(max-width:760px){.side,nav.fix .r a:first-child{display:none}nav.fix{padding:14px 18px}nav.fix .r{gap:16px}.hero{grid-template-columns:1fr 1fr;height:auto;min-height:0}.hero figure{height:120vw;max-height:620px}.names{display:none}.hero h1{top:72px}.card{position:relative;left:auto;bottom:auto;width:auto;margin:-140px 18px 0;grid-column:1/-1}}
+.hero figure{margin:0}
 
-.note{padding:120px 6vw;text-align:center}
-.note p{font-size:clamp(26px,3.4vw,40px);line-height:1.35;max-width:980px;margin:22px auto 0}
+.void{min-height:100vh;padding:120px 24px;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:var(--g);align-items:center}
+.void h2{font-size:clamp(28px,3.4vw,41px);line-height:.9;font-weight:500;text-transform:uppercase}
+.void .mid{font-size:clamp(90px,16vw,240px);line-height:.85;font-weight:500;text-align:center}
+@media(max-width:860px){.void{grid-template-columns:1fr;min-height:0;padding:96px 18px}.void .mid{text-align:left}}
 
-.ledger{padding:0 6vw 120px}
-.ledger header{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--ink);padding-bottom:18px}
-.ledger h2{font-size:clamp(34px,4vw,54px);line-height:1.05}
-.ledger ol{list-style:none;margin:0;padding:0}
-.ledger li{display:grid;grid-template-columns:70px minmax(140px,.7fr) 2fr 1.1fr;gap:24px;align-items:baseline;padding:26px 0;border-bottom:1px solid var(--rule)}
-.ledger .n{color:var(--mute)}
-.ledger .big{font-size:clamp(44px,5vw,72px);line-height:1}
-.ledger .src{font-size:14px;color:var(--mute)}
-.ledger .src a{color:var(--mute)}
-@media(max-width:860px){.ledger li{grid-template-columns:1fr;gap:6px}.ledger .n{display:none}}
+.ledger{padding:0 24px 120px}
+.ledger .head{display:flex;justify-content:space-between;align-items:end;gap:18px;flex-wrap:wrap;padding:0 0 24px}
+.ledger h2{font-size:clamp(28px,3.4vw,41px);line-height:.9;font-weight:500;text-transform:uppercase}
+.ledger ol{list-style:none}
+.ledger li{display:grid;grid-template-columns:60px 1fr 1.6fr 1fr;gap:var(--g);align-items:baseline;padding:31px 0;border-top:1px dashed var(--cork)}
+.ledger li:last-child{border-bottom:1px dashed var(--cork)}
+.ledger .num{font-size:clamp(44px,5.2vw,72px);line-height:.9;font-weight:500}
+.ledger .src{font-size:12px;text-transform:uppercase;font-weight:500}
+.ledger .src a{color:var(--ember)}
+@media(max-width:860px){.ledger li{grid-template-columns:1fr;gap:10px}.ledger li>.t10{display:none}}
 
-.people{background:var(--paper);padding:120px 6vw}
-.people h2{font-size:clamp(34px,4vw,54px);margin:14px 0 60px}
-.person{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:6vw;padding:48px 0;border-top:1px solid var(--rule)}
-.person img,.person .ph{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--sand2)}
-.person .ph{display:grid;place-items:center;font-size:64px;color:var(--mute)}
-.person h3{font-size:clamp(34px,3.6vw,48px);line-height:1.05;margin:10px 0 6px}
-.person .role{color:var(--plum);margin-bottom:22px}
-.person p+p{margin-top:14px}
-.person .bio{max-width:620px}
-@media(max-width:760px){.person{grid-template-columns:1fr;gap:24px}.person img,.person .ph{max-width:320px}}
+.speaker{display:grid;grid-template-columns:1fr 1fr;min-height:100vh;border-top:1px dashed var(--cork)}
+.speaker.flip .pic{order:2}
+.speaker .pic{position:relative;background:var(--bark);min-height:60vh}
+.speaker .pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:sepia(.3) saturate(.85) contrast(1.05)}
+.speaker .pic .k{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(120px,18vw,260px);font-weight:500;color:var(--cork)}
+.speaker .txt{padding:96px 24px;display:flex;flex-direction:column;justify-content:space-between;gap:41px}
+.speaker h3{font-size:clamp(40px,5vw,72px);line-height:.9;font-weight:500;text-transform:uppercase;margin:18px 0 12px}
+@media(max-width:860px){.speaker{grid-template-columns:1fr;min-height:0}.speaker.flip .pic{order:0}.speaker .pic{min-height:110vw}.speaker .txt{padding:41px 18px 68px}}
 
-.lab{padding:120px 6vw;display:grid;grid-template-columns:1fr 1.4fr;gap:6vw;align-items:start}
-.lab h2{font-size:clamp(30px,3.4vw,46px);line-height:1.1;margin-top:14px}
-.lab dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0}
-.lab dl div{border-left:1px solid var(--rule);padding:0 22px}
-.lab dt{font-size:clamp(44px,5vw,70px);line-height:1}
-.lab dd{margin:12px 0 0;font-size:15px;color:var(--mute)}
-@media(max-width:860px){.lab{grid-template-columns:1fr}.lab dl{grid-template-columns:1fr;gap:26px}}
+.lab{padding:120px 24px;border-top:1px dashed var(--cork)}
+.lab h2{font-size:clamp(28px,3.4vw,41px);line-height:.9;font-weight:500;text-transform:uppercase;max-width:900px;margin:18px 0 68px}
+.lab dl{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}
+.lab dl>div{border-top:1px dashed var(--drift);padding-top:24px}
+.lab dt{font-size:clamp(64px,8vw,120px);line-height:.85;font-weight:500}
+.lab dd{margin-top:18px}
+@media(max-width:860px){.lab{padding:96px 18px}.lab dl{grid-template-columns:1fr;gap:41px}}
 
-.reg{background:var(--ink);color:var(--paper);padding:120px 6vw;display:grid;grid-template-columns:1fr 1.3fr;gap:6vw}
-.reg h2{font-size:clamp(40px,5vw,72px);line-height:1;margin:14px 0 22px}
-.reg .side p{color:#d9cfc8;max-width:380px}
-.reg a{color:var(--paper)}
-form{display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+.reg{background:var(--bark);padding:120px 24px;display:grid;grid-template-columns:1fr 1.4fr;gap:68px}
+.reg h2{font-size:clamp(40px,5.6vw,80px);line-height:.9;font-weight:500;text-transform:uppercase;margin:18px 0 31px}
+form{display:grid;grid-template-columns:1fr 1fr;gap:31px var(--g)}
 .w{grid-column:1/-1}
-label{display:flex;flex-direction:column;gap:8px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#d9cfc8}
-label em{font-style:normal;text-transform:none;letter-spacing:.03em;opacity:.75}
-input,select,textarea{font:inherit;font-size:18px;letter-spacing:.02em;text-transform:none;color:var(--paper);background:transparent;border:0;border-bottom:1px solid #efe3dc80;border-radius:0;padding:8px 0;width:100%}
-select option{color:var(--ink)}
-textarea{min-height:70px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#efe3dc66}
-.tick{flex-direction:row;align-items:flex-start;gap:12px;text-transform:none;letter-spacing:.03em;font-size:15px}
-.tick input{width:20px;height:20px;flex:none;accent-color:var(--plum);margin-top:2px}
-button{font:inherit;font-size:16px;letter-spacing:.066em;background:var(--paper);color:var(--ink);border:0;border-radius:0;padding:16px 34px;cursor:pointer;min-height:48px}
-button:hover{background:#fff}
-#msg{margin-left:18px;font-size:15px}
-#msg.err{color:#ffb3c7}
+label{display:flex;flex-direction:column;gap:10px;font-size:10px;font-weight:500;text-transform:uppercase}
+label em{font-style:normal;opacity:.65}
+input,select,textarea{font:400 20px/1.26 'Instrument Sans',sans-serif;color:var(--cream);background:transparent;border:0;border-bottom:1px solid var(--drift);border-radius:0;padding:8px 0;width:100%}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--cream);outline:0}
+select option{background:var(--walnut)}
+textarea{min-height:64px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#ffedd755}
+.tick{flex-direction:row;align-items:flex-start;gap:12px;font-size:14px;text-transform:none;font-weight:400}
+.tick input{width:20px;height:20px;flex:none;accent-color:var(--ember);margin-top:1px}
+.reg .pill{background:var(--cream);color:var(--walnut)}
+#msg{margin-left:18px;font-size:14px}
+#msg.err{color:#ffb38a}
 #done{display:none}
-#done h3{font-size:clamp(34px,4vw,52px);margin-bottom:16px}
-#done p{color:#d9cfc8;margin-bottom:24px;max-width:460px}
-#done .links{display:flex;gap:36px;flex-wrap:wrap}
+#done h3{font-size:clamp(40px,5vw,72px);line-height:.9;font-weight:500;text-transform:uppercase;margin-bottom:24px}
+#done .row{display:flex;gap:18px;flex-wrap:wrap;margin-top:31px}
 .trap{position:absolute;left:-9999px}
-@media(max-width:860px){.reg{grid-template-columns:1fr}form{grid-template-columns:1fr}}
+@media(max-width:860px){.reg{grid-template-columns:1fr;gap:41px;padding:96px 18px}form{grid-template-columns:1fr}}
 
-.foot{padding:40px 6vw;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:15px;color:var(--mute)}
+footer{padding:41px 24px;display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;border-top:1px dashed var(--cork)}
+footer .cr{color:var(--ember)}
 </style>
 </head>
 <body>
 
-<div class="top">
-  <span>Campus Ready 2027</span>
-  <a class="go" href="#register">Register →</a>
-</div>
+<nav class="fix up t14">
+  <a href="#top">Campus Ready 2027</a>
+  <div class="r"><a href="#why">Why</a><a href="#speakers">Speakers</a><a href="#register">Register</a></div>
+</nav>
 
-<section class="open">
-  <div class="words">
-    <div>
-      <p class="lbl">A free webinar for students, faculty and college leaders</p>
-      <h1 class="serif" style="margin-top:22px">Asking the right questions in the <i>age of AI</i></h1>
-      <p class="sub">The skills our students need when AI already has the answers. Suresh Sambandam and Sujith Kumar in conversation, with your questions taken live.</p>
-    </div>
-    <div class="when">
-      <div><span class="lbl">Date</span><b>Thursday, 7 January 2027</b></div>
-      <div><span class="lbl">Time</span><b>11:00 am to 12:15 pm IST</b></div>
-      <div><span class="lbl">Where</span><b>Online, free</b></div>
-    </div>
+<header class="hero" id="top">
+  <figure><img src="https://kissflow.com/hubfs/suresh-samantham-kissflow-ceo.webp" alt="Suresh Sambandam"></figure>
+  <figure><img src="https://img-cdn.publive.online/filters:format(webp)/english-betterindia/media/post_attachments/uploads/2016/07/sujith5.jpg" alt="Sujith Kumar"></figure>
+  <div class="shade" aria-hidden="true"></div>
+  <h1>Asking the right questions in the age of AI</h1>
+  <p class="side up t12" aria-hidden="true">Campus Ready · 2027 edition · Free webinar</p>
+  <div class="card">
+    <p class="up t12">A conversation for students, faculty and college leaders</p>
+    <hr class="dash">
+    <dl>
+      <dt>Date</dt><dd>Thu 7 January 2027</dd>
+      <dt>Time</dt><dd>11:00 am to 12:15 pm IST</dd>
+      <dt>Where</dt><dd>Online · Free</dd>
+    </dl>
+    <div><a class="pill" href="#register">Register</a></div>
   </div>
-  <div class="duo">
-    <figure><img src="https://kissflow.com/hubfs/suresh-samantham-kissflow-ceo.webp" alt="Suresh Sambandam"><figcaption class="lbl">Suresh Sambandam</figcaption></figure>
-    <figure><img src="https://img-cdn.publive.online/filters:format(webp)/english-betterindia/media/post_attachments/uploads/2016/07/sujith5.jpg" alt="Sujith Kumar"><figcaption class="lbl">Sujith Kumar</figcaption></figure>
-  </div>
-</section>
+  <div class="names up t12"><span>Suresh Sambandam · Kissflow</span><span>Sujith Kumar · Maatram Foundation</span></div>
+</header>
 
-<section class="note">
-  <p class="lbl">Why now</p>
-  <p class="serif">Last year at Campus Ready we made four predictions about jobs for freshers. Most of them came true. This year we ask what our students should learn next.</p>
+<section class="void" id="why">
+  <h2>Last year we made four predictions about jobs for freshers</h2>
+  <p class="mid">4</p>
+  <p class="body">Two have already come true and two are well under way. This year we ask what our students should learn next, when AI already has the answers.</p>
 </section>
 
 <section class="ledger">
-  <header>
-    <h2 class="serif">What the year told us</h2>
-    <p class="lbl">Six numbers, each from a published source</p>
-  </header>
+  <div class="head">
+    <h2>What the year told us</h2>
+    <p class="up t12 muted">Six numbers · each from a published source</p>
+  </div>
   <ol>
-    <li><span class="n lbl">01</span><span class="big serif">No. 1</span><p>India is now ChatGPT's largest market in the world, and its user base here doubled this year.</p><p class="src"><a href="https://inc42.com/buzz/india-becomes-chatgpts-largest-market-globally-user-base-doubles-since-january/" target="_blank" rel="noopener">Inc42</a>, November 2026</p></li>
-    <li><span class="n lbl">02</span><span class="big serif">37%</span><p>of entry-level tasks in India are already done by AI.</p><p class="src"><a href="https://news.cognizant.com/2026-06-18-37-of-Entry-Level-Tasks-in-India-Already-Done-by-AI,-Finds-Cognizant-and-Pearson-Study" target="_blank" rel="noopener">Cognizant and Pearson</a>, June 2026</p></li>
-    <li><span class="n lbl">03</span><span class="big serif">80%</span><p>fewer IT freshers were hired in FY25 than in FY22, from about 6 lakh to 1.2 lakh.</p><p class="src"><a href="https://www.businesstoday.in/technology/story/indian-its-fresher-hiring-slump-signals-structural-shift-not-just-slowdown-521374-2026-03-21" target="_blank" rel="noopener">Business Today</a>, Xpheno data, March 2026</p></li>
-    <li><span class="n lbl">04</span><span class="big serif">52%</span><p>of Tamil Nadu's 22 to 29 year olds hold a degree. A degree alone no longer sets a student apart.</p><p class="src"><a href="https://www.dtnext.in/news/tamilnadu/one-in-4-youngsters-in-tamil-nadu-out-of-work-uneducated-untrained" target="_blank" rel="noopener">DT Next</a>, October 2026</p></li>
-    <li><span class="n lbl">05</span><span class="big serif">39%</span><p>of Indian employers say communication, collaboration and teamwork are the human skills they want most.</p><p class="src"><a href="https://cxotoday.com/media-coverage/talent-shortages-rise-to-82-in-india-in-2026-as-ai-skills-claim-top-spot/" target="_blank" rel="noopener">ManpowerGroup</a>, 3,051 employers in India, February 2026</p></li>
-    <li><span class="n lbl">06</span><span class="big serif">91%</span><p>of employers in India say a tougher job market makes English more important. The global figure is 81%.</p><p class="src"><a href="https://www.ets.org/insights-and-perspectives/english-and-ai-india-career-formula.html" target="_blank" rel="noopener">ETS</a>, April 2026</p></li>
+    <li><span class="up t10 muted">01</span><span class="num">No. 1</span><p class="body">India is now ChatGPT's largest market in the world. Its user base here doubled this year.</p><p class="src"><a href="https://inc42.com/buzz/india-becomes-chatgpts-largest-market-globally-user-base-doubles-since-january/" target="_blank" rel="noopener">Inc42</a> · Nov 2026</p></li>
+    <li><span class="up t10 muted">02</span><span class="num">37%</span><p class="body">of entry-level tasks in India are already done by AI.</p><p class="src"><a href="https://news.cognizant.com/2026-06-18-37-of-Entry-Level-Tasks-in-India-Already-Done-by-AI,-Finds-Cognizant-and-Pearson-Study" target="_blank" rel="noopener">Cognizant and Pearson</a> · Jun 2026</p></li>
+    <li><span class="up t10 muted">03</span><span class="num">80%</span><p class="body">fewer IT freshers were hired in FY25 than in FY22, from about 6 lakh to 1.2 lakh.</p><p class="src"><a href="https://www.businesstoday.in/technology/story/indian-its-fresher-hiring-slump-signals-structural-shift-not-just-slowdown-521374-2026-03-21" target="_blank" rel="noopener">Business Today</a> · Xpheno data · Mar 2026</p></li>
+    <li><span class="up t10 muted">04</span><span class="num">52%</span><p class="body">of Tamil Nadu's 22 to 29 year olds hold a degree. A degree alone no longer sets a student apart.</p><p class="src"><a href="https://www.dtnext.in/news/tamilnadu/one-in-4-youngsters-in-tamil-nadu-out-of-work-uneducated-untrained" target="_blank" rel="noopener">DT Next</a> · Oct 2026</p></li>
+    <li><span class="up t10 muted">05</span><span class="num">39%</span><p class="body">of Indian employers say communication, collaboration and teamwork are the human skills they want most.</p><p class="src"><a href="https://cxotoday.com/media-coverage/talent-shortages-rise-to-82-in-india-in-2026-as-ai-skills-claim-top-spot/" target="_blank" rel="noopener">ManpowerGroup</a> · 3,051 employers in India · Feb 2026</p></li>
+    <li><span class="up t10 muted">06</span><span class="num">91%</span><p class="body">of employers in India say a tougher job market makes English more important. The global figure is 81%.</p><p class="src"><a href="https://www.ets.org/insights-and-perspectives/english-and-ai-india-career-formula.html" target="_blank" rel="noopener">ETS</a> · Apr 2026</p></li>
   </ol>
 </section>
 
-<section class="people">
-  <p class="lbl">Speakers</p>
-  <h2 class="serif">In conversation</h2>
-
-  <div class="person">
-    <img src="https://kissflow.com/hubfs/suresh-samantham-kissflow-ceo.webp" alt="Suresh Sambandam" loading="lazy">
-    <div class="bio">
-      <p class="lbl">Why better questions matter now</p>
-      <h3 class="serif">Suresh Sambandam</h3>
-      <p class="role">Founder and CEO, Kissflow · Mentor, Dream TN</p>
-      <p>A first-generation entrepreneur who helped put India on the global SaaS map. He co-founded SaaSBoomi, the community of Indian SaaS founders, holds three US patents, and gives much of his time to mentoring young companies.</p>
-      <p><a class="go" href="https://kissflow.com/about-us/" target="_blank" rel="noopener">About Kissflow →</a></p>
+<div id="speakers">
+  <section class="speaker">
+    <div class="pic"><img src="https://kissflow.com/hubfs/suresh-samantham-kissflow-ceo.webp" alt="Suresh Sambandam" loading="lazy"></div>
+    <div class="txt">
+      <div>
+        <p class="up t12 muted">Speaker 01 · Why better questions matter now</p>
+        <h3>Suresh Sambandam</h3>
+        <p class="up t14">Founder and CEO, Kissflow · Mentor, Dream TN</p>
+      </div>
+      <p class="body">A first-generation entrepreneur who helped put India on the global SaaS map. He co-founded SaaSBoomi, the community of Indian SaaS founders, holds three US patents, and gives much of his time to mentoring young companies.</p>
+      <div><a class="link" href="https://kissflow.com/about-us/" target="_blank" rel="noopener">About Kissflow</a></div>
     </div>
-  </div>
+  </section>
 
-  <div class="person">
-    <img src="https://img-cdn.publive.online/filters:format(webp)/english-betterindia/media/post_attachments/uploads/2016/07/sujith5.jpg" alt="Sujith Kumar" loading="lazy">
-    <div class="bio">
-      <p class="lbl">Your questions on careers in the age of AI</p>
-      <h3 class="serif">Sujith Kumar</h3>
-      <p class="role">Founder, Maatram Foundation</p>
-      <p>An HR professional from Chennai who started Maatram Foundation in 2013. Maatram works with partner colleges so that students from families who could not otherwise afford it get a free college education, with tuition, hostel and food covered, along with employability training. Most are the first in their family to go to college.</p>
-      <p><a class="go" href="https://thebetterindia.com/62358/sujith-kumar-maatram-foundation-tamil-nadu" target="_blank" rel="noopener">His story in The Better India →</a></p>
+  <section class="speaker flip">
+    <div class="pic"><img src="https://img-cdn.publive.online/filters:format(webp)/english-betterindia/media/post_attachments/uploads/2016/07/sujith5.jpg" alt="Sujith Kumar" loading="lazy"></div>
+    <div class="txt">
+      <div>
+        <p class="up t12 muted">Speaker 02 · Your questions on careers in the age of AI</p>
+        <h3>Sujith Kumar</h3>
+        <p class="up t14">Founder, Maatram Foundation</p>
+      </div>
+      <p class="body">An HR professional from Chennai who started Maatram Foundation in 2013. Maatram works with partner colleges so that students from families who could not otherwise afford it get a free college education, with tuition, hostel and food covered. Most are the first in their family to go to college.</p>
+      <div><a class="link" href="https://thebetterindia.com/62358/sujith-kumar-maatram-foundation-tamil-nadu" target="_blank" rel="noopener">His story in The Better India</a></div>
     </div>
-  </div>
+  </section>
 
-  <div class="person">
-    <div class="ph serif" role="img" aria-label="Photo of Krithi to come">K</div>
-    <div class="bio">
-      <p class="lbl">The five skills behind a good question</p>
-      <h3 class="serif">Krithi</h3>
-      <p class="role">Director of Strategy and Growth, DreamDaa</p>
-      <p>Leads the design of DreamDaa's Communication Lab in Tamil Nadu colleges. She will walk through the five skills every path now needs, and what students told us they find hardest.</p>
+  <section class="speaker">
+    <div class="pic"><span class="k" aria-label="Photo of Krithi to come" role="img">K</span></div>
+    <div class="txt">
+      <div>
+        <p class="up t12 muted">Speaker 03 · The five skills behind a good question</p>
+        <h3>Krithi</h3>
+        <p class="up t14">Director of Strategy and Growth, DreamDaa</p>
+      </div>
+      <p class="body">Leads the design of DreamDaa's Communication Lab in Tamil Nadu colleges. She will walk through the five skills every career path now needs, and what students told us they find hardest.</p>
+      <div></div>
     </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <section class="lab">
-  <div>
-    <p class="lbl">From the DreamDaa Lab</p>
-    <h2 class="serif">3,875 students have practised with us since 2023</h2>
-  </div>
+  <p class="up t12 muted">From the DreamDaa Lab · since 2023</p>
+  <h2>3,875 students have practised speaking with us</h2>
   <dl>
-    <div><dt class="serif">58%</dt><dd>reached B2 on the CEFR scale, 1,661 of the 2,873 we measured from start to end</dd></div>
-    <div><dt class="serif">98%</dt><dd>of students who finished the course reached B2, 1,599 of 1,628</dd></div>
-    <div><dt class="serif">3.2</dt><dd>CEFR levels climbed by the average student</dd></div>
+    <div><dt>58%</dt><dd class="body">reached B2 on the CEFR scale. 1,661 of the 2,873 we measured from start to end.</dd></div>
+    <div><dt>98%</dt><dd class="body">of students who finished the course reached B2. 1,599 of 1,628.</dd></div>
+    <div><dt>3.2</dt><dd class="body">CEFR levels climbed by the average student.</dd></div>
   </dl>
 </section>
 
 <section class="reg" id="register">
-  <div class="side">
-    <p class="lbl">Register</p>
-    <h2 class="serif">Save your seat</h2>
-    <p>Thursday, 7 January 2027<br>11:00 am to 12:15 pm IST, online.</p>
-    <p style="margin-top:16px">We will send the joining link on WhatsApp and email. Students can send Sujith a question now.</p>
+  <div>
+    <p class="up t12 muted">Register · Free</p>
+    <h2>Save your seat</h2>
+    <p class="up t18">Thu 7 January 2027</p>
+    <p class="up t18" style="margin-top:8px">11:00 am to 12:15 pm IST</p>
+    <p class="body muted" style="margin-top:31px">The joining link comes on WhatsApp and email. Students can send Sujith a question now.</p>
   </div>
   <div>
     <form id="reg" novalidate>
@@ -217,7 +224,7 @@ button:hover{background:#fff}
       <label>Department and year <em>for students</em><input name="dept_year" maxlength="120" placeholder="B.E. ECE, 1st year"></label>
       <label>WhatsApp number<input name="mobile" required inputmode="tel" maxlength="16" autocomplete="tel"></label>
       <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
-      <label class="w">A question for Sujith <em>optional</em><textarea name="question" maxlength="600" placeholder="Ask anything about careers in the age of AI"></textarea></label>
+      <label class="w">A question for Sujith <em>optional</em><textarea name="question" maxlength="600" placeholder="Anything about careers in the age of AI"></textarea></label>
       <label class="w">How did you hear about this?
         <select name="heard_from">
           <option value="">Choose</option>
@@ -226,23 +233,23 @@ button:hover{background:#fff}
         </select></label>
       <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="tick w"><input type="checkbox" name="consent" required> DreamDaa may contact me on WhatsApp and email about this webinar.</label>
-      <div class="w"><button type="submit" id="sub">Register</button><span id="msg" role="status"></span></div>
+      <div class="w"><button class="pill" type="submit" id="sub">Register</button><span id="msg" role="status"></span></div>
     </form>
     <div id="done" role="status">
-      <h3 class="serif">You're in.</h3>
-      <p>The joining link will reach your WhatsApp and email before 7 January. Keep a phone handy on the day for a short live activity.</p>
-      <div class="links">
-        <a class="go" id="cal" target="_blank" rel="noopener">Add to Google Calendar →</a>
-        <a class="go" id="share" target="_blank" rel="noopener">Invite a friend on WhatsApp →</a>
+      <h3>You're in</h3>
+      <p class="body muted">The joining link will reach your WhatsApp and email before 7 January. Keep a phone handy on the day for a short live activity.</p>
+      <div class="row">
+        <a class="ghost" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a>
+        <a class="ghost" id="share" target="_blank" rel="noopener">Invite a friend on WhatsApp</a>
       </div>
     </div>
   </div>
 </section>
 
-<div class="foot">
-  <span>Hosted by DreamDaa, a social enterprise that runs communication and confidence labs in Tamil Nadu colleges, with the support of Dream TN.</span>
-  <span>Campus Ready 2027</span>
-</div>
+<footer class="up t12">
+  <span>Hosted by DreamDaa · with the support of Dream TN</span>
+  <span class="cr">Campus Ready 2027</span>
+</footer>
 
 <script src="supabase-2.119.2.js"></script>
 <script>
