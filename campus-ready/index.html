@@ -55,6 +55,9 @@ nav.fix a:hover{text-decoration:underline dashed;text-underline-offset:6px}
 .hero .tags{position:absolute;left:24px;right:24px;bottom:22px;z-index:4;display:flex;justify-content:space-between;gap:18px}
 .side{position:absolute;right:18px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap;z-index:4}
 .when{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:var(--g);align-items:center;padding:31px 24px;border-top:1px dashed var(--cork);border-bottom:1px dashed var(--cork)}
+.when .acts{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ghost.shr{background:transparent;color:var(--cream);font:500 14px/1 'Geist',sans-serif;cursor:pointer;min-height:48px;border-radius:36px}
+.ghost.shr:hover{background:#ffedd714}
 .when dt{font-size:12px;text-transform:uppercase;font-weight:500;color:#ffedd7a6;margin-bottom:8px}
 .when dd{margin:0;font-size:clamp(18px,1.7vw,24px);font-weight:500;text-transform:uppercase;line-height:1.09}
 @media(max-width:760px){.side,nav.fix .r a:first-child{display:none}nav.fix{padding:14px 18px}nav.fix .r{gap:16px}.hero{--fs:9.4vw;height:auto;min-height:0;padding-top:76px}.hero h1{position:relative;top:auto;padding:0 12px}.ppl{position:relative;top:auto;bottom:auto;margin-top:calc(var(--fs)*-0.2);gap:0;align-items:flex-end;padding-bottom:44px}.ppl img,.ppl img.sk,.ppl img.ss{height:auto;width:50vw;max-width:none}.hero .shade{height:30%}.hero .tags{font-size:10px;left:18px;right:18px}.when{grid-template-columns:1fr;padding:31px 18px}}
@@ -143,7 +146,7 @@ footer .cr{color:var(--ember)}
   <div><dt>Date</dt><dd>Thursday, 7 January 2027</dd></div>
   <div><dt>Time</dt><dd>11:00 am to 12:15 pm IST</dd></div>
   <div><dt>Where</dt><dd>Online · Free · For students, faculty and college leaders</dd></div>
-  <div><a class="pill" href="#register">Register</a></div>
+  <div class="acts"><a class="pill" href="#register">Register</a><button class="ghost shr" type="button">Share this ↗</button></div>
 </dl>
 
 <section class="void" id="why">
@@ -283,6 +286,13 @@ document.getElementById('cal').href = 'https://calendar.google.com/calendar/rend
   + '&text=' + encodeURIComponent('Campus Ready 2027: Asking the right questions in the age of AI')
   + '&dates=20270107T053000Z/20270107T064500Z'
   + '&details=' + encodeURIComponent('Joining link comes on WhatsApp and email. ' + here);
+
+const shareText = 'Campus Ready 2027: Asking the right questions in the age of AI. Free webinar with Suresh Sambandam and Sujith Kumar, Thu 7 Jan, 11 am IST.';
+document.querySelectorAll('.shr').forEach(b => b.addEventListener('click', async () => {
+  const url = here + '?src=friend';
+  if (navigator.share) { try { await navigator.share({ title: 'Campus Ready 2027', text: shareText, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  window.open('https://wa.me/?text=' + encodeURIComponent(shareText + ' Register: ' + url), '_blank', 'noopener');
+}));
 
 const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'err' : ''; };
 
