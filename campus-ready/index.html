@@ -9,14 +9,12 @@
 <meta property="og:description" content="Thursday 7 January 2027, 11:00 am IST, online. With Suresh Sambandam and Sujith Kumar.">
 <meta property="og:image" content="https://krithi-cmyk.github.io/disposables/campus-ready/suresh.webp">
 <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Geist";src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
-@font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
-:root{--walnut:#100904;--bark:#382416;--cork:#40372e;--drift:#6c5f51;--cream:#ffedd7;--ember:#dc5000;--g:18px}
+:root{--walnut:#100904;--bark:#382416;--cork:#40372e;--drift:#6c5f51;--cream:#ffedd7;--ember:#dc5000;--go:#ff9a52;--g:18px}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--walnut);color:var(--cream);font:400 16px/1.26 'Instrument Sans','Helvetica Neue',Arial,sans-serif;font-feature-settings:"ss01" on}
+body{margin:0;background:var(--walnut);color:var(--cream);font:400 16px/1.3 'Geist','Helvetica Neue',Arial,sans-serif;letter-spacing:-.005em}
 h1,h2,h3,p,dl,dd,ol{margin:0;padding:0}
 a{color:var(--cream)}
 .up{text-transform:uppercase;font-weight:500;letter-spacing:0}
@@ -25,11 +23,17 @@ a{color:var(--cream)}
 .muted{color:#ffedd7a6}
 .dash{border:0;border-top:1px dashed var(--cork);margin:0}
 .link{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:6px;text-transform:uppercase;font-weight:500;font-size:14px}
-.pill{display:inline-flex;align-items:center;min-height:48px;background:var(--bark);color:var(--cream);border:0;border-radius:36px;padding:14px 24px;font:500 14px/1 'Instrument Sans',sans-serif;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:48px;background:var(--go);color:var(--walnut);border:0;border-radius:36px;padding:14px 26px;font:640 15px/1 'Geist',sans-serif;letter-spacing:.02em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 0 0 1px #ffc08a55,0 8px 28px #ff9a5240;transition:transform .2s,box-shadow .2s,background .2s}
+.pill::after{content:"→";font-weight:500}
+.pill:hover{background:#ffb070;transform:translateY(-1px);box-shadow:0 0 0 1px #ffc08a,0 12px 36px #ff9a5266}
+nav.fix a.navreg{background:var(--go);color:var(--walnut);border-radius:22px;padding:9px 16px;font-weight:640;margin:-9px 0;box-shadow:0 6px 20px #ff9a5240}
+nav.fix a.navreg:hover{text-decoration:none;background:#ffb070}
+.fab{position:fixed;right:20px;bottom:20px;z-index:10;opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.fab.on{opacity:1;transform:none;pointer-events:auto}
 .ghost{display:inline-flex;align-items:center;min-height:44px;border:1px solid var(--cream);border-radius:22.5px;padding:10px 20px;text-transform:uppercase;font-weight:500;font-size:14px;text-decoration:none}
 :focus-visible{outline:1px dashed var(--cream);outline-offset:4px}
 
-nav.fix{position:fixed;inset:0 0 auto 0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:18px 24px;mix-blend-mode:normal}
+nav.fix{position:fixed;inset:0 0 auto 0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 24px;background:#100904d9;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 nav.fix .r{display:flex;gap:24px}
 nav.fix a{text-decoration:none}
 nav.fix a:hover{text-decoration:underline dashed;text-underline-offset:6px}
@@ -48,7 +52,7 @@ nav.fix a:hover{text-decoration:underline dashed;text-underline-offset:6px}
 .hero .tags{position:absolute;left:24px;right:24px;bottom:22px;z-index:4;display:flex;justify-content:space-between;gap:18px}
 .side{position:absolute;right:18px;top:50%;transform:translateY(-50%);writing-mode:vertical-rl;white-space:nowrap;z-index:4}
 .when{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:var(--g);align-items:center;padding:31px 24px;border-top:1px dashed var(--cork);border-bottom:1px dashed var(--cork)}
-.when dt{font-size:10px;text-transform:uppercase;font-weight:500;color:#ffedd7a6;margin-bottom:8px}
+.when dt{font-size:12px;text-transform:uppercase;font-weight:500;color:#ffedd7a6;margin-bottom:8px}
 .when dd{margin:0;font-size:clamp(18px,1.7vw,24px);font-weight:500;text-transform:uppercase;line-height:1.09}
 @media(max-width:760px){.side,nav.fix .r a:first-child{display:none}nav.fix{padding:14px 18px}nav.fix .r{gap:16px}.hero{--fs:9.4vw;height:auto;min-height:0;padding-top:76px}.hero h1{position:relative;top:auto;padding:0 12px}.ppl{position:relative;top:auto;bottom:auto;margin-top:calc(var(--fs)*-0.2);gap:0;align-items:flex-end;padding-bottom:44px}.ppl img,.ppl img.sk,.ppl img.ss{height:auto;width:50vw;max-width:none}.hero .shade{height:30%}.hero .tags{font-size:10px;left:18px;right:18px}.when{grid-template-columns:1fr;padding:31px 18px}}
 
@@ -89,20 +93,21 @@ nav.fix a:hover{text-decoration:underline dashed;text-underline-offset:6px}
 .reg h2{font-size:clamp(40px,5.6vw,80px);line-height:.9;font-weight:500;text-transform:uppercase;margin:18px 0 31px}
 form{display:grid;grid-template-columns:1fr 1fr;gap:31px var(--g)}
 .w{grid-column:1/-1}
-label{display:flex;flex-direction:column;gap:10px;font-size:10px;font-weight:500;text-transform:uppercase}
+label{display:flex;flex-direction:column;gap:10px;font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#ffc08a}
 label em{font-style:normal;opacity:.65}
-input,select,textarea{font:400 20px/1.26 'Instrument Sans',sans-serif;color:var(--cream);background:transparent;border:0;border-bottom:1px solid var(--drift);border-radius:0;padding:8px 0;width:100%}
-input:focus,select:focus,textarea:focus{border-bottom-color:var(--cream);outline:0}
+input,select,textarea{font:400 20px/1.26 'Geist',sans-serif;color:var(--cream);background:#ffedd70a;border:0;border-bottom:1.5px solid #ffedd780;border-radius:0;padding:8px 0;width:100%}
+input:focus,select:focus,textarea:focus{border-bottom-color:var(--go);background:#ffedd712;outline:0}
 select option{background:var(--walnut)}
 textarea{min-height:64px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#ffedd755}
-.tick{flex-direction:row;align-items:flex-start;gap:12px;font-size:14px;text-transform:none;font-weight:400}
+input::placeholder,textarea::placeholder{color:#ffedd770}
+.tick{flex-direction:row;align-items:flex-start;gap:12px;font-size:14px;text-transform:none;font-weight:400;letter-spacing:0;color:var(--cream)}
 .tick input{width:20px;height:20px;flex:none;accent-color:var(--ember);margin-top:1px}
-.reg .pill{background:var(--cream);color:var(--walnut)}
+.reg .pill{min-height:56px;padding:16px 34px;font-size:16px}
 #msg{margin-left:18px;font-size:14px}
 #msg.err{color:#ffb38a}
 #done{display:none}
 #done h3{font-size:clamp(40px,5vw,72px);line-height:.9;font-weight:500;text-transform:uppercase;margin-bottom:24px}
+.void h2,.ledger h2,.lab h2,.reg h2,.speaker h3,#done h3,.void .mid,.ledger .num,.lab dt,.when dd{font-weight:620;letter-spacing:-.03em}
 #done .row{display:flex;gap:18px;flex-wrap:wrap;margin-top:31px}
 .trap{position:absolute;left:-9999px}
 @media(max-width:860px){.reg{grid-template-columns:1fr;gap:41px;padding:96px 18px}form{grid-template-columns:1fr}}
@@ -115,8 +120,9 @@ footer .cr{color:var(--ember)}
 
 <nav class="fix up t14">
   <a href="#top">Campus Ready 2027</a>
-  <div class="r"><a href="#why">Why</a><a href="#speakers">Speakers</a><a href="#register">Register</a></div>
+  <div class="r"><a href="#why">Why</a><a href="#speakers">Speakers</a><a class="navreg" href="#register">Register</a></div>
 </nav>
+<a class="pill fab" id="fab" href="#register">Register free</a>
 
 <header class="hero" id="top">
   <h1 id="ttl"><span class="ln l1">Asking the right</span><span class="ln l2">questions in</span><span class="ln hl">the age of AI</span></h1>
@@ -296,14 +302,24 @@ form.addEventListener('submit', async e => {
 </script>
 <script>
 (() => {
+  const fab = document.getElementById('fab'), hero = document.getElementById('top'), reg = document.getElementById('register');
+  let pastHero = false, atForm = false;
+  const sync = () => fab.classList.toggle('on', pastHero && !atForm);
+  new IntersectionObserver(([e]) => { pastHero = !e.isIntersecting; sync(); }, { threshold: 0.15 }).observe(hero);
+  new IntersectionObserver(([e]) => { atForm = e.isIntersecting; sync(); }, { threshold: 0.05 }).observe(reg);
+})();
+(() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const t = document.getElementById('ttl'), p = document.getElementById('ppl');
-  let mx = 0, my = 0, sy = 0, raf = 0;
-  const draw = () => { raf = 0;
-    t.style.transform = `translate3d(${mx * -10}px, ${my * -6 + sy * 0.35}px, 0) scale(${1 - Math.min(sy, 400) / 4000})`;
-    p.style.transform = `translate3d(${mx * 14}px, ${my * 8 - sy * 0.08}px, 0)`; };
+  t.style.willChange = p.style.willChange = 'transform';
+  let tx = 0, ty = 0, cx = 0, cy = 0, sy = 0, raf = 0;
+  const draw = () => {
+    cx += (tx - cx) * 0.06; cy += (ty - cy) * 0.06;
+    t.style.transform = `translate3d(${(cx * -10).toFixed(2)}px, ${(cy * -6 + sy * 0.35).toFixed(2)}px, 0) scale(${1 - Math.min(sy, 400) / 4000})`;
+    p.style.transform = `translate3d(${(cx * 14).toFixed(2)}px, ${(cy * 8 - sy * 0.08).toFixed(2)}px, 0)`;
+    raf = (Math.abs(tx - cx) > 0.0005 || Math.abs(ty - cy) > 0.0005) ? requestAnimationFrame(draw) : 0; };
   const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
-  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; ask(); }, { passive: true });
+  addEventListener('pointermove', e => { tx = e.clientX / innerWidth - .5; ty = e.clientY / innerHeight - .5; ask(); }, { passive: true });
   addEventListener('scroll', () => { sy = Math.min(scrollY, innerHeight); ask(); }, { passive: true });
 })();
 </script>
