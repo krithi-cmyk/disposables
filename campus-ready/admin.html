@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Ready registrations</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#fef4ea;color:#3a0f3a;font:500 15px/1.45 'Bricolage Grotesque',system-ui,sans-serif}
+.wrap{max-width:1300px;margin:0 auto;padding:24px 16px}
+h1{font-size:30px;margin:0 0 14px}
+input,button{font:inherit;padding:10px 14px;border-radius:10px;border:2px solid #ead8cc}
+button{background:#e8327c;color:#fff;border:0;font-weight:800;cursor:pointer}
+button.ghost{background:#3a0f3a}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.kpis{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0 18px}
+.kpis div{background:#fff;border:1px solid #ead8cc;border-radius:14px;padding:10px 16px}
+.kpis b{display:block;font-size:28px;color:#e8327c}
+table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
+th,td{border:1px solid #ead8cc;padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#3a0f3a;color:#fef4ea;position:sticky;top:0}
+#err{color:#b3123f;font-weight:700}
+.scroll{overflow:auto;max-height:70vh}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Campus Ready registrations</h1>
+  <div class="row">
+    <input id="pass" type="password" placeholder="Passcode" autocomplete="current-password">
+    <button id="load">Load</button>
+    <button id="xlsx" class="ghost" disabled>Download Excel</button>
+    <span id="err"></span>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div class="scroll"><table id="tbl"></table></div>
+</div>
+<script src="supabase-2.119.2.js"></script>
+<script src="xlsx.full.min.js"></script>
+<script>
+const sb = supabase.createClient('https://ezjxrycqdiysjuesgmhe.supabase.co','sb_publishable_tSYfsgZl0T-98EF54ZXN-Q_H9W-UQ6J',{auth:{persistSession:false}});
+const COLS = [['created_at','Registered at (IST)'],['full_name','Name'],['role','Role'],['college','College'],['district','District'],
+  ['dept_year','Dept and year'],['mobile','Mobile'],['email','Email'],['question','Question for Sujith'],['heard_from','Heard from']];
+let rows = [];
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const ist = t => new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
+const passEl = document.getElementById('pass');
+passEl.value = sessionStorage.getItem('crp') || '';
+
+async function load(){
+  const err = document.getElementById('err'); err.textContent = 'Loading…';
+  const { data, error } = await sb.rpc('campus_ready_registrations', { pass: passEl.value });
+  if (error) { err.textContent = /passcode/.test(error.message) ? 'Wrong passcode.' : 'Could not load: ' + error.message; return; }
+  sessionStorage.setItem('crp', passEl.value);
+  err.textContent = ''; rows = data.map(r => ({...r, created_at: ist(r.created_at)}));
+  document.getElementById('xlsx').disabled = !rows.length;
+  const count = k => rows.filter(r => r.role === k).length;
+  const colleges = new Set(rows.map(r => r.college.trim().toLowerCase())).size;
+  document.getElementById('kpis').innerHTML = [['Total',rows.length],['Colleges',colleges],['Students',count('Student')],
+    ['Faculty',count('Faculty')],['Leaders',count('Principal or Dean')+count('Management or Trustee')],['Placement',count('Placement or Training Officer')]]
+    .map(([k,v]) => `<div><b>${v}</b>${k}</div>`).join('');
+  document.getElementById('tbl').innerHTML = '<tr>' + COLS.map(c => `<th>${c[1]}</th>`).join('') + '</tr>' +
+    rows.slice().reverse().map(r => '<tr>' + COLS.map(c => `<td>${esc(r[c[0]])}</td>`).join('') + '</tr>').join('');
+}
+document.getElementById('load').onclick = load;
+passEl.addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
+if (passEl.value) load();
+
+document.getElementById('xlsx').onclick = () => {
+  const aoa = [COLS.map(c => c[1]), ...rows.map(r => COLS.map(c => r[c[0]] ?? ''))];
+  const ws = XLSX.utils.aoa_to_sheet(aoa);
+  ws['!cols'] = [22,24,22,34,16,22,16,30,50,20].map(w => ({wch:w}));
+  ws['!autofilter'] = { ref: ws['!ref'] };
+  const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Registrations');
+  XLSX.writeFile(wb, 'Campus Ready registrations ' + new Date().toISOString().slice(0,10) + '.xlsx');
+};
+</script>
+</body>
+</html>

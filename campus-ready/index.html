@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Ready 2027: Asking the right questions in the age of AI</title>
+<meta name="description" content="A free 60-minute online discussion for students, faculty and college leaders in Tamil Nadu, with Suresh Sambandam (Kissflow) and Sujith Kumar (Maatram Foundation). Hosted by DreamDaa.">
+<meta property="og:title" content="Campus Ready 2027: Asking the right questions in the age of AI">
+<meta property="og:description" content="Free online discussion with Suresh Sambandam and Sujith Kumar. Register now.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{--plum:#3a0f3a;--berry:#871e57;--pink:#e8327c;--blush:#fed2e3;--yellow:#fed45c;--orange:#ff6b3d;--teal:#0f5e63;--mint:#a8ebda;--cream:#fef4ea;--soft:#623d5e;--line:#ead8cc}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--plum);font:500 17px/1.5 'Bricolage Grotesque',system-ui,sans-serif}
+h1,h2,h3,p{margin:0}
+a{color:var(--berry)}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.eyebrow{font-size:14px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--pink)}
+h2{font-size:clamp(28px,4.5vw,42px);line-height:1.1;font-weight:800;margin:8px 0 14px}
+.lead{font-size:19px;color:var(--soft);max-width:720px}
+.btn{display:inline-block;background:var(--pink);color:#fff;font:inherit;font-weight:800;font-size:18px;padding:14px 28px;border-radius:14px;border:0;text-decoration:none;cursor:pointer;min-height:48px}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+
+/* hero */
+.hero{background:var(--plum);color:var(--cream);padding:56px 0 64px}
+.hero .eyebrow{color:var(--yellow)}
+.hero h1{font-size:clamp(38px,7vw,72px);line-height:1.02;font-weight:800;margin:14px 0 18px;max-width:900px}
+.hero h1 em{font-style:normal;color:var(--yellow)}
+.hero .lead{color:var(--blush);font-size:20px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 30px}
+.facts span{background:#ffffff18;border:1px solid #ffffff30;border-radius:99px;padding:8px 16px;font-weight:700;font-size:16px}
+.kural{margin-top:34px;padding-top:20px;border-top:1px solid #ffffff25;color:var(--blush);font-size:15px;max-width:640px}
+
+/* data cards */
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:28px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px}
+.stat b{font-size:46px;line-height:1;font-weight:800;color:var(--pink)}
+.stat p{font-size:17px}
+.stat a{margin-top:auto;font-size:14px;font-weight:700;text-decoration:none;border-top:1px solid var(--line);padding-top:10px}
+.stat a:hover{text-decoration:underline}
+
+/* hour */
+.alt{background:#fff}
+.hour{display:grid;gap:14px;margin-top:26px}
+.slot{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:start;border-left:5px solid var(--pink);background:var(--cream);border-radius:0 16px 16px 0;padding:18px 20px}
+.slot time{font-weight:800;color:var(--berry)}
+.slot h3{font-size:21px;font-weight:800}
+.slot p{color:var(--soft)}
+@media(max-width:560px){.slot{grid-template-columns:1fr;gap:4px}}
+
+/* speakers */
+.speakers{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));margin-top:28px}
+.sp{background:var(--plum);color:var(--cream);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px}
+.av{width:72px;height:72px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:26px;color:var(--plum)}
+.sp h3{font-size:24px;font-weight:800;line-height:1.15}
+.sp .role{color:var(--yellow);font-weight:700;font-size:15px}
+.sp p{color:var(--blush);font-size:16px}
+.sp a{color:var(--mint);font-size:14px;font-weight:700;margin-top:auto}
+
+/* lab band */
+.band{background:var(--teal);color:var(--cream)}
+.band .eyebrow{color:var(--mint)}
+.nums{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:24px}
+.nums b{display:block;font-size:52px;line-height:1;font-weight:800;color:var(--yellow)}
+.nums p{color:var(--mint);font-size:16px;margin-top:6px}
+
+/* form */
+.formcard{background:#fff;border:1px solid var(--line);border-radius:24px;padding:28px;margin-top:24px;max-width:760px}
+form{display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.full{grid-column:1/-1}
+@media(max-width:640px){form{grid-template-columns:1fr}}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+label small{font-weight:500;color:var(--soft)}
+input,select,textarea{font:inherit;font-size:17px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--cream);color:var(--plum);width:100%}
+textarea{min-height:90px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:15px}
+.check input{width:22px;height:22px;flex:none;margin-top:2px}
+#msg{font-weight:700}
+#msg.err{color:#b3123f}
+#done{display:none;text-align:left}
+#done h3{font-size:30px;font-weight:800;margin-bottom:8px}
+#done p{margin-bottom:12px;color:var(--soft)}
+.hp{position:absolute;left:-9999px}
+footer{background:var(--plum);color:var(--blush);padding:34px 0;font-size:15px}
+footer b{color:var(--cream)}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Campus Ready 2027 · free webinar</div>
+    <h1>Asking the right questions in the <em>age of AI</em></h1>
+    <p class="lead">The skills our students need when AI already has the answers. A 60-minute discussion for students, faculty and college leaders in Tamil Nadu.</p>
+    <div class="facts">
+      <span id="f-date">January 2027</span>
+      <span id="f-time">Time to be confirmed</span>
+      <span>Online · 60 minutes</span>
+      <span>Free</span>
+    </div>
+    <a class="btn" href="#register">Register now</a>
+    <p class="kural">Last year at Campus Ready we made four predictions about jobs for freshers. This year we look at how they held up, and what our students need next.</p>
+  </div>
+</header>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Why this conversation, now</div>
+    <h2>The answers are free. The questions are not.</h2>
+    <p class="lead">These are the numbers we will talk about on the day. Each one links to its source.</p>
+    <div class="grid">
+      <div class="stat"><b>No. 1</b><p>India is now ChatGPT's largest market in the world. Its user base here doubled this year.</p><a href="https://inc42.com/buzz/india-becomes-chatgpts-largest-market-globally-user-base-doubles-since-january/" target="_blank" rel="noopener">Inc42, Nov 2026 ↗</a></div>
+      <div class="stat"><b>37%</b><p>of entry-level tasks in India are already done by AI.</p><a href="https://news.cognizant.com/2026-06-18-37-of-Entry-Level-Tasks-in-India-Already-Done-by-AI,-Finds-Cognizant-and-Pearson-Study" target="_blank" rel="noopener">Cognizant and Pearson study, Jun 2026 ↗</a></div>
+      <div class="stat"><b>80%</b><p>fewer IT freshers were hired in FY25 than in FY22: from about 6 lakh to 1.2 lakh.</p><a href="https://www.businesstoday.in/technology/story/indian-its-fresher-hiring-slump-signals-structural-shift-not-just-slowdown-521374-2026-03-21" target="_blank" rel="noopener">Business Today (Xpheno data), Mar 2026 ↗</a></div>
+      <div class="stat"><b>52%</b><p>of Tamil Nadu's 22 to 29 year olds hold a degree. A degree alone no longer sets a student apart.</p><a href="https://www.dtnext.in/news/tamilnadu/one-in-4-youngsters-in-tamil-nadu-out-of-work-uneducated-untrained" target="_blank" rel="noopener">DT Next, Oct 2026 ↗</a></div>
+      <div class="stat"><b>39%</b><p>of Indian employers want communication, collaboration and teamwork most, ahead of every other human skill.</p><a href="https://cxotoday.com/media-coverage/talent-shortages-rise-to-82-in-india-in-2026-as-ai-skills-claim-top-spot/" target="_blank" rel="noopener">ManpowerGroup Talent Shortage Survey, 3,051 Indian employers, Feb 2026 ↗</a></div>
+      <div class="stat"><b>91%</b><p>of employers in India say a tougher job market makes English more important (81% worldwide).</p><a href="https://www.ets.org/insights-and-perspectives/english-and-ai-india-career-formula.html" target="_blank" rel="noopener">ETS, Apr 2026 ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="eyebrow">The hour</div>
+    <h2>Three conversations, twenty minutes each</h2>
+    <div class="hour">
+      <div class="slot"><time>0 to 20 min</time><div><h3>Why better questions matter now</h3><p>Suresh Sambandam on what work looks like when AI is the new fresher on the team, and the questions AI still cannot ask for us.</p></div></div>
+      <div class="slot"><time>20 to 38 min</time><div><h3>The five skills behind a good question</h3><p>Critical thinking, adaptability, self-awareness, reflective learning and collaboration. What they look like in real jobs, with a live activity you can do on your phone.</p></div></div>
+      <div class="slot"><time>38 to 58 min</time><div><h3>Your questions on careers in the age of AI</h3><p>Sujith Kumar takes students' questions live. Send yours when you register.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">Speakers</div>
+    <h2>Who you will hear from</h2>
+    <div class="speakers">
+      <div class="sp">
+        <div class="av" style="background:var(--yellow)">SS</div>
+        <h3>Suresh Sambandam</h3>
+        <div class="role">Founder and CEO, Kissflow · Mentor, Dream TN</div>
+        <p>A first-generation entrepreneur who helped put India on the global SaaS map. He co-founded SaaSBoomi, the SaaS founders' community, holds three US patents, and spends much of his time mentoring young companies.</p>
+        <a href="https://kissflow.com/about-us/" target="_blank" rel="noopener">About Kissflow ↗</a>
+      </div>
+      <div class="sp">
+        <div class="av" style="background:var(--mint)">SK</div>
+        <h3>Sujith Kumar</h3>
+        <div class="role">Founder, Maatram Foundation</div>
+        <p>An HR professional from Chennai who started Maatram Foundation in 2013. Maatram works with partner colleges to give students from families who could not otherwise afford it a free college education, with tuition, hostel and food covered, plus employability training. Most are the first in their family to go to college.</p>
+        <a href="https://thebetterindia.com/62358/sujith-kumar-maatram-foundation-tamil-nadu" target="_blank" rel="noopener">His story in The Better India ↗</a>
+      </div>
+      <div class="sp">
+        <div class="av" style="background:var(--blush)">K</div>
+        <h3>Krithi</h3>
+        <div class="role">Director of Strategy and Growth, DreamDaa</div>
+        <p>Leads the design of DreamDaa's Communication Lab, which builds spoken English and confidence in Tamil Nadu colleges. She will walk through the five skills and what our students told us they find hardest.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="eyebrow">From our Lab</div>
+    <h2>What practice did for 3,875 students</h2>
+    <p class="lead" style="color:var(--mint)">Students in engineering, arts and science, nursing and pharmacy colleges have practised in the DreamDaa Lab since 2023. CEFR levels, tested before and after.</p>
+    <div class="nums">
+      <div><b>58%</b><p>reached B2, the level recruiter tests assume (1,661 of 2,873 measured)</p></div>
+      <div><b>98%</b><p>of students who finished the course reached B2 (1,599 of 1,628)</p></div>
+      <div><b>3.2</b><p>CEFR levels climbed by the average student</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="register" class="alt">
+  <div class="wrap">
+    <div class="eyebrow">Register</div>
+    <h2>Save your seat</h2>
+    <p class="lead">It takes one minute. We will send the joining link on WhatsApp and email before the day.</p>
+    <div class="formcard">
+      <form id="reg" novalidate>
+        <label class="full">Full name<input name="full_name" required maxlength="120" autocomplete="name"></label>
+        <label>I am a
+          <select name="role" required>
+            <option value="">Choose one</option>
+            <option>Student</option><option>Faculty</option><option>Principal or Dean</option>
+            <option>Management or Trustee</option><option>Placement or Training Officer</option><option>Other</option>
+          </select></label>
+        <label>College<input name="college" required maxlength="200" autocomplete="organization"></label>
+        <label>District<input name="district" maxlength="80"></label>
+        <label>Department and year <small>(students)</small><input name="dept_year" maxlength="120" placeholder="e.g. B.E. ECE, 1st year"></label>
+        <label>Mobile (WhatsApp)<input name="mobile" required inputmode="tel" maxlength="16" autocomplete="tel" placeholder="10-digit number"></label>
+        <label>Email<input name="email" type="email" required maxlength="200" autocomplete="email"></label>
+        <label class="full">A question for Sujith on careers in the age of AI <small>(optional)</small><textarea name="question" maxlength="600"></textarea></label>
+        <label class="full">How did you hear about this?
+          <select name="heard_from">
+            <option value="">Choose one</option>
+            <option>My college</option><option>Suresh Sambandam</option><option>Maatram Foundation</option>
+            <option>DreamDaa</option><option>A friend</option><option>LinkedIn or social media</option><option>Other</option>
+          </select></label>
+        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label class="check full"><input type="checkbox" name="consent" required> I agree that DreamDaa can contact me on WhatsApp and email about this webinar.</label>
+        <div class="full"><button class="btn" type="submit" id="sub">Register</button> <span id="msg" role="status"></span></div>
+      </form>
+      <div id="done" role="status">
+        <h3>You're registered.</h3>
+        <p>We will send the joining link to your WhatsApp and email before the day. Bring a phone: there is a short live activity.</p>
+        <a class="btn" id="share" target="_blank" rel="noopener">Invite a friend on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><b>Hosted by DreamDaa</b>, a social enterprise that runs communication and confidence labs in Tamil Nadu colleges, with the support of Dream TN.</p>
+  </div>
+</footer>
+
+<script src="supabase-2.119.2.js"></script>
+<script>
+// ---- Event details: fill these in once confirmed ----
+const EVENT = { date: '', time: '' };   // e.g. date: 'Thursday, 7 January 2027', time: '4:00 to 5:00 PM IST'
+const CFG = { url: 'https://ezjxrycqdiysjuesgmhe.supabase.co', key: 'sb_publishable_tSYfsgZl0T-98EF54ZXN-Q_H9W-UQ6J' };
+// ------------------------------------------------------
+if (EVENT.date) document.getElementById('f-date').textContent = EVENT.date;
+if (EVENT.time) document.getElementById('f-time').textContent = EVENT.time;
+
+const sb = supabase.createClient(CFG.url, CFG.key, { auth: { persistSession: false } });
+const form = document.getElementById('reg'), msg = document.getElementById('msg'), sub = document.getElementById('sub');
+const pageUrl = location.href.split('#')[0];
+document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent(
+  'Join me at Campus Ready 2027: "Asking the right questions in the age of AI", a free webinar with Suresh Sambandam and Sujith Kumar. Register here: ' + pageUrl);
+
+function fail(t){ msg.textContent = t; msg.className = 'err'; }
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(form));
+  if (d.website) return;                       // bot trap
+  const mobile = (d.mobile || '').replace(/[^\d+]/g, '');
+  if (!d.full_name || d.full_name.trim().length < 2) return fail('Please enter your name.');
+  if (!d.role) return fail('Please choose who you are.');
+  if (!d.college || d.college.trim().length < 2) return fail('Please enter your college.');
+  if (!/^\+?\d{10,15}$/.test(mobile)) return fail('Please enter a valid mobile number.');
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) return fail('Please enter a valid email.');
+  if (!d.consent) return fail('Please tick the box so we can send you the link.');
+  sub.disabled = true; msg.className = ''; msg.textContent = 'Saving…';
+  const row = { full_name: d.full_name.trim(), role: d.role, college: d.college.trim(),
+    district: d.district.trim() || null, dept_year: d.dept_year.trim() || null, mobile,
+    email: d.email.trim(), question: d.question.trim() || null, heard_from: d.heard_from || null, consent: true };
+  const { error } = await sb.from('webinar_registrations').insert(row);
+  sub.disabled = false;
+  if (error) {
+    if (error.code === '23505') return fail('This email is already registered. See you there!');
+    return fail('Something went wrong. Please try again in a minute.');
+  }
+  form.style.display = 'none';
+  document.getElementById('done').style.display = 'block';
+});
+</script>
+</body>
+</html>
