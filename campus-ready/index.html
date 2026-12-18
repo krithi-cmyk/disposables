@@ -7,7 +7,10 @@
 <meta name="description" content="Thursday 7 January 2027, 11:00 am to 12:15 pm IST, online. With Suresh Sambandam (Kissflow) and Sujith Kumar (Maatram Foundation). Free. Hosted by DreamDaa.">
 <meta property="og:title" content="Campus Ready 2027 · Asking the right questions in the age of AI">
 <meta property="og:description" content="Thursday 7 January 2027, 11:00 am IST, online. With Suresh Sambandam and Sujith Kumar.">
-<meta property="og:image" content="https://krithi-cmyk.github.io/disposables/campus-ready/suresh.webp">
+<meta property="og:image" content="https://krithi-cmyk.github.io/disposables/campus-ready/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:type" content="image/jpeg">
+<meta property="og:type" content="website"><meta property="og:url" content="https://krithi-cmyk.github.io/disposables/campus-ready/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 @font-face{font-family:"Geist";src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
@@ -106,6 +109,7 @@ input::placeholder,textarea::placeholder{color:#ffedd770}
 #msg{margin-left:18px;font-size:14px}
 #msg.err{color:#ffb38a}
 #done{display:none}
+#join{margin-bottom:24px;text-transform:none}#join[hidden]{display:none}
 #done h3{font-size:clamp(40px,5vw,72px);line-height:.9;font-weight:500;text-transform:uppercase;margin-bottom:24px}
 .void h2,.ledger h2,.lab h2,.reg h2,.speaker h3,#done h3,.void .mid,.ledger .num,.lab dt,.when dd{font-weight:620;letter-spacing:-.03em}
 #done .row{display:flex;gap:18px;flex-wrap:wrap;margin-top:31px}
@@ -249,7 +253,8 @@ footer .cr{color:var(--ember)}
     </form>
     <div id="done" role="status">
       <h3>You're in</h3>
-      <p class="body muted">The joining link will reach your WhatsApp and email before 7 January. Keep a phone handy on the day for a short live activity.</p>
+      <a class="pill" id="join" hidden target="_blank" rel="noopener"></a>
+      <p class="body muted" id="donep">The joining link will reach your WhatsApp and email before 7 January. Keep a phone handy on the day for a short live activity.</p>
       <div class="row">
         <a class="ghost" id="cal" target="_blank" rel="noopener">Add to Google Calendar</a>
         <a class="ghost" id="share" target="_blank" rel="noopener">Invite a friend on WhatsApp</a>
@@ -267,10 +272,13 @@ footer .cr{color:var(--ember)}
 <script>
 const db = supabase.createClient('https://ezjxrycqdiysjuesgmhe.supabase.co', 'sb_publishable_tSYfsgZl0T-98EF54ZXN-Q_H9W-UQ6J', { auth: { persistSession: false } });
 const form = document.getElementById('reg'), msg = document.getElementById('msg'), btn = document.getElementById('sub');
-const here = location.href.split('#')[0];
+const here = location.origin + location.pathname;
+const qs = new URLSearchParams(location.search).get('src');
+if (qs) sessionStorage.setItem('crsrc', qs.toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 40));
+const src = sessionStorage.getItem('crsrc') || null;
 
 document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent(
-  'Campus Ready 2027: Asking the right questions in the age of AI. Free webinar with Suresh Sambandam and Sujith Kumar, Thu 7 Jan, 11 am IST. Register: ' + here);
+  'Campus Ready 2027: Asking the right questions in the age of AI. Free webinar with Suresh Sambandam and Sujith Kumar, Thu 7 Jan, 11 am IST. Register: ' + here + '?src=friend');
 document.getElementById('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
   + '&text=' + encodeURIComponent('Campus Ready 2027: Asking the right questions in the age of AI')
   + '&dates=20270107T053000Z/20270107T064500Z'
@@ -290,14 +298,22 @@ form.addEventListener('submit', async e => {
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email || '')) return say('Please check your email.', 1);
   if (!d.consent) return say('Please tick the box so we can send you the link.', 1);
   btn.disabled = true; say('Saving');
-  const { error } = await db.from('webinar_registrations').insert({
+  const row = {
     full_name: d.full_name.trim(), role: d.role, college: d.college.trim(),
     district: d.district.trim() || null, dept_year: d.dept_year.trim() || null, mobile,
-    email: d.email.trim(), question: d.question.trim() || null, heard_from: d.heard_from || null, consent: true });
+    email: d.email.trim(), question: d.question.trim() || null, heard_from: d.heard_from || null, consent: true };
+  let { error } = await db.from('webinar_registrations').insert(src ? { ...row, source: src } : row);
+  if (error && src && error.code !== '23505' && /source/.test(error.message || '')) ({ error } = await db.from('webinar_registrations').insert(row));
   btn.disabled = false;
   if (error) return say(error.code === '23505' ? 'This email is already registered. See you on the 7th.' : 'That did not go through. Please try again in a minute.', 1);
   form.style.display = 'none';
   document.getElementById('done').style.display = 'block';
+  const { data: link } = await db.rpc('campus_ready_join', { p_email: row.email });
+  if (link && /^https:\/\/meet\.google\.com\//.test(link)) {
+    const j = document.getElementById('join'); j.href = link; j.textContent = 'Join link: ' + link.replace('https://', ''); j.hidden = false;
+    document.getElementById('donep').textContent = 'Save this link. We will also send it on WhatsApp and email before 7 January. Keep a phone handy on the day for a short live activity.';
+    const c = document.getElementById('cal'); c.href = c.href.replace(/&details=[^&]*/, '&location=' + encodeURIComponent(link) + '&details=' + encodeURIComponent('Join on Google Meet: ' + link));
+  }
 });
 </script>
 <script>

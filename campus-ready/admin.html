@@ -19,6 +19,7 @@ button.ghost{background:#3a0f3a}
 .kpis b{display:block;font-size:28px;color:#e8327c}
 table{border-collapse:collapse;width:100%;background:#fff;font-size:14px}
 th,td{border:1px solid #ead8cc;padding:6px 8px;text-align:left;vertical-align:top}
+tr.tgt td{background:#fff1e3}tr.tgt td:nth-last-child(2){font-weight:700;color:#b54300}
 th{background:#3a0f3a;color:#fef4ea;position:sticky;top:0}
 #err{color:#b3123f;font-weight:700}
 .scroll{overflow:auto;max-height:70vh}
@@ -41,7 +42,7 @@ th{background:#3a0f3a;color:#fef4ea;position:sticky;top:0}
 <script>
 const sb = supabase.createClient('https://ezjxrycqdiysjuesgmhe.supabase.co','sb_publishable_tSYfsgZl0T-98EF54ZXN-Q_H9W-UQ6J',{auth:{persistSession:false}});
 const COLS = [['created_at','Registered at (IST)'],['full_name','Name'],['role','Role'],['college','College'],['district','District'],
-  ['dept_year','Dept and year'],['mobile','Mobile'],['email','Email'],['question','Question for Sujith'],['heard_from','Heard from']];
+  ['dept_year','Dept and year'],['mobile','Mobile'],['email','Email'],['question','Question for Sujith'],['heard_from','Heard from'],['source','Source link'],['target_college','Target college'],['target_wave','Wave']];
 let rows = [];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ist = t => new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
@@ -58,10 +59,12 @@ async function load(){
   const count = k => rows.filter(r => r.role === k).length;
   const colleges = new Set(rows.map(r => r.college.trim().toLowerCase())).size;
   document.getElementById('kpis').innerHTML = [['Total',rows.length],['Colleges',colleges],['Students',count('Student')],
+    ['Target colleges',new Set(rows.map(r => r.target_college).filter(Boolean)).size],
+    ['Target leaders',rows.filter(r => r.target_college && /Principal|Management|Placement/.test(r.role)).length],
     ['Faculty',count('Faculty')],['Leaders',count('Principal or Dean')+count('Management or Trustee')],['Placement',count('Placement or Training Officer')]]
     .map(([k,v]) => `<div><b>${v}</b>${k}</div>`).join('');
   document.getElementById('tbl').innerHTML = '<tr>' + COLS.map(c => `<th>${c[1]}</th>`).join('') + '</tr>' +
-    rows.slice().reverse().map(r => '<tr>' + COLS.map(c => `<td>${esc(r[c[0]])}</td>`).join('') + '</tr>').join('');
+    rows.slice().reverse().map(r => (r.target_college ? '<tr class="tgt">' : '<tr>') + COLS.map(c => `<td>${esc(r[c[0]])}</td>`).join('') + '</tr>').join('');
 }
 document.getElementById('load').onclick = load;
 passEl.addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
@@ -70,7 +73,7 @@ if (passEl.value) load();
 document.getElementById('xlsx').onclick = () => {
   const aoa = [COLS.map(c => c[1]), ...rows.map(r => COLS.map(c => r[c[0]] ?? ''))];
   const ws = XLSX.utils.aoa_to_sheet(aoa);
-  ws['!cols'] = [22,24,22,34,16,22,16,30,50,20].map(w => ({wch:w}));
+  ws['!cols'] = [22,24,22,34,16,22,16,30,50,20,16,30,6].map(w => ({wch:w}));
   ws['!autofilter'] = { ref: ws['!ref'] };
   const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, 'Registrations');
   XLSX.writeFile(wb, 'Campus Ready registrations ' + new Date().toISOString().slice(0,10) + '.xlsx');
