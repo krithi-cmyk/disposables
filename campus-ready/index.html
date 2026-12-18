@@ -8,8 +8,10 @@
 <meta property="og:title" content="Campus Ready 2027 · Asking the right questions in the age of AI">
 <meta property="og:description" content="Thursday 7 January 2027, 11:00 am IST, online. With Suresh Sambandam and Sujith Kumar.">
 <meta property="og:image" content="https://krithi-cmyk.github.io/disposables/campus-ready/suresh.webp">
+<link rel="preload" href="geist.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Geist";src:url(geist.woff2) format("woff2");font-weight:100 900;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{--walnut:#100904;--bark:#382416;--cork:#40372e;--drift:#6c5f51;--cream:#ffedd7;--ember:#dc5000;--g:18px}
 *{box-sizing:border-box}
@@ -32,11 +34,14 @@ nav.fix .r{display:flex;gap:24px}
 nav.fix a{text-decoration:none}
 nav.fix a:hover{text-decoration:underline dashed;text-underline-offset:6px}
 
-.hero{--fs:min(7.6vw,11vh,128px);position:relative;height:100vh;min-height:560px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 100%,#382416 0%,#100904 70%)}
-.hero h1{position:absolute;left:0;right:0;top:calc(var(--fs)*0.9 + 40px);z-index:1;text-align:center;font-size:var(--fs);line-height:1;font-weight:500;text-transform:uppercase;padding:0 18px;margin:0}
-.hero .hl{color:#ff9a52;white-space:nowrap}
-.ppl{position:absolute;left:0;right:0;top:calc(var(--fs)*0.9 + 40px + var(--fs)*2.78);bottom:0;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:2vw;pointer-events:none}
-.ppl img{height:100%;width:auto;max-width:47vw;object-fit:contain;object-position:bottom;filter:sepia(.25) saturate(.9) contrast(1.04) brightness(.92)}
+.hero{--fs:min(8.4vw,11.6vh,140px);position:relative;height:100vh;min-height:560px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 100%,#382416 0%,#100904 70%)}
+.hero h1{position:absolute;left:0;right:0;top:calc(var(--fs)*0.75 + 40px);z-index:1;text-align:center;font-family:"Geist","SF Pro Display",-apple-system,"Helvetica Neue",sans-serif;font-size:var(--fs);line-height:.92;font-weight:640;letter-spacing:-.035em;text-transform:uppercase;padding:0 18px;margin:0;will-change:transform}
+.hero h1 .ln{display:block;background:linear-gradient(180deg,#fff8ee 0%,#ffedd7 55%,#e9cfb0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .ln.l1{opacity:.78}.hero h1 .ln.l2{opacity:.9}
+.hero h1 .ln.hl{white-space:nowrap;background:linear-gradient(180deg,#ffc08a 0%,#ff9a52 50%,#e8742a 100%);-webkit-background-clip:text;background-clip:text}
+.ppl{position:absolute;left:0;right:0;top:calc(var(--fs)*0.75 + 40px + var(--fs)*2.43);bottom:0;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:2vw;pointer-events:none}
+.ppl{will-change:transform}
+.ppl img{height:100%;width:auto;max-width:44vw;object-fit:contain;object-position:bottom;filter:sepia(.22) saturate(.92) contrast(1.05) brightness(.95) drop-shadow(0 -6px 28px #000000cc)}
 .ppl img.sk{height:100%}
 .ppl img.ss{height:100%}
 .hero .shade{position:absolute;left:0;right:0;bottom:0;height:26%;z-index:3;background:linear-gradient(180deg,#10090400,#100904)}
@@ -45,7 +50,7 @@ nav.fix a:hover{text-decoration:underline dashed;text-underline-offset:6px}
 .when{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:var(--g);align-items:center;padding:31px 24px;border-top:1px dashed var(--cork);border-bottom:1px dashed var(--cork)}
 .when dt{font-size:10px;text-transform:uppercase;font-weight:500;color:#ffedd7a6;margin-bottom:8px}
 .when dd{margin:0;font-size:clamp(18px,1.7vw,24px);font-weight:500;text-transform:uppercase;line-height:1.09}
-@media(max-width:760px){.side,nav.fix .r a:first-child{display:none}nav.fix{padding:14px 18px}nav.fix .r{gap:16px}.hero{--fs:8.4vw;height:auto;min-height:0;padding-top:76px}.hero h1{position:relative;top:auto;padding:0 12px}.ppl{position:relative;top:auto;bottom:auto;margin-top:calc(var(--fs)*-0.18);gap:0;align-items:flex-end;padding-bottom:44px}.ppl img,.ppl img.sk,.ppl img.ss{height:auto;width:50vw;max-width:none}.hero .shade{height:30%}.hero .tags{font-size:10px;left:18px;right:18px}.when{grid-template-columns:1fr;padding:31px 18px}}
+@media(max-width:760px){.side,nav.fix .r a:first-child{display:none}nav.fix{padding:14px 18px}nav.fix .r{gap:16px}.hero{--fs:9.4vw;height:auto;min-height:0;padding-top:76px}.hero h1{position:relative;top:auto;padding:0 12px}.ppl{position:relative;top:auto;bottom:auto;margin-top:calc(var(--fs)*-0.2);gap:0;align-items:flex-end;padding-bottom:44px}.ppl img,.ppl img.sk,.ppl img.ss{height:auto;width:50vw;max-width:none}.hero .shade{height:30%}.hero .tags{font-size:10px;left:18px;right:18px}.when{grid-template-columns:1fr;padding:31px 18px}}
 
 .void{min-height:100vh;padding:120px 24px;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:var(--g);align-items:center}
 .void h2{font-size:clamp(28px,3.4vw,41px);line-height:.9;font-weight:500;text-transform:uppercase}
@@ -114,9 +119,9 @@ footer .cr{color:var(--ember)}
 </nav>
 
 <header class="hero" id="top">
-  <h1>Asking the right<br>questions in<br><span class="hl">the age of AI</span></h1>
-  <div class="ppl">
-    <img class="sk" src="sujith.webp" alt="Sujith Kumar">
+  <h1 id="ttl"><span class="ln l1">Asking the right</span><span class="ln l2">questions in</span><span class="ln hl">the age of AI</span></h1>
+  <div class="ppl" id="ppl">
+    <img src="sujith.webp" alt="Sujith Kumar">
     <img class="ss" src="suresh.webp" alt="Suresh Sambandam">
   </div>
   <div class="shade" aria-hidden="true"></div>
@@ -288,6 +293,19 @@ form.addEventListener('submit', async e => {
   form.style.display = 'none';
   document.getElementById('done').style.display = 'block';
 });
+</script>
+<script>
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const t = document.getElementById('ttl'), p = document.getElementById('ppl');
+  let mx = 0, my = 0, sy = 0, raf = 0;
+  const draw = () => { raf = 0;
+    t.style.transform = `translate3d(${mx * -10}px, ${my * -6 + sy * 0.35}px, 0) scale(${1 - Math.min(sy, 400) / 4000})`;
+    p.style.transform = `translate3d(${mx * 14}px, ${my * 8 - sy * 0.08}px, 0)`; };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(draw); };
+  addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; my = e.clientY / innerHeight - .5; ask(); }, { passive: true });
+  addEventListener('scroll', () => { sy = Math.min(scrollY, innerHeight); ask(); }, { passive: true });
+})();
 </script>
 </body>
 </html>
