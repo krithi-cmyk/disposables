@@ -35,7 +35,7 @@ nav.fix a:hover{text-decoration:underline dashed;text-underline-offset:6px}
 .hero{position:relative;height:100vh;min-height:680px;overflow:hidden;background:radial-gradient(ellipse 70% 60% at 50% 100%,#382416 0%,#100904 70%)}
 .hero h1,.hero .h1{position:absolute;left:0;right:0;top:15vh;z-index:1;text-align:center;font-size:clamp(46px,9.6vw,150px);line-height:.86;font-weight:500;text-transform:uppercase;padding:0 18px}
 .hero .front{z-index:4;color:transparent;margin:0}
-.hero .hl{color:#ff9a52}
+.hero .hl{color:#ff9a52;white-space:nowrap}
 .hero .front .hl{color:#ff9a52}
 .ppl{position:absolute;left:0;right:0;bottom:0;height:57vh;z-index:2;display:flex;justify-content:center;align-items:flex-end;gap:1vw;pointer-events:none}
 .ppl img{height:100%;width:auto;max-width:47vw;object-fit:contain;object-position:bottom;filter:sepia(.25) saturate(.9) contrast(1.04) brightness(.92)}
@@ -47,7 +47,7 @@ nav.fix a:hover{text-decoration:underline dashed;text-underline-offset:6px}
 .when{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:var(--g);align-items:center;padding:31px 24px;border-top:1px dashed var(--cork);border-bottom:1px dashed var(--cork)}
 .when dt{font-size:10px;text-transform:uppercase;font-weight:500;color:#ffedd7a6;margin-bottom:8px}
 .when dd{margin:0;font-size:clamp(18px,1.7vw,24px);font-weight:500;text-transform:uppercase;line-height:1.09}
-@media(max-width:760px){.side,nav.fix .r a:first-child{display:none}nav.fix{padding:14px 18px}nav.fix .r{gap:16px}.hero{height:92vh;min-height:560px}.hero h1,.hero .h1{top:13vh;font-size:13vw}.ppl{height:55vh}.ppl img{max-width:56vw}.hero .tags{font-size:10px;left:18px;right:18px}.when{grid-template-columns:1fr;padding:31px 18px}}
+@media(max-width:760px){.side,nav.fix .r a:first-child{display:none}nav.fix{padding:14px 18px}nav.fix .r{gap:16px}.hero{height:92vh;min-height:560px}.hero h1,.hero .h1{top:13vh;font-size:11vw}.ppl{height:66vh}.ppl img{max-width:56vw}.hero .tags{font-size:10px;left:18px;right:18px}.when{grid-template-columns:1fr;padding:31px 18px}}
 
 .void{min-height:100vh;padding:120px 24px;display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:var(--g);align-items:center}
 .void h2{font-size:clamp(28px,3.4vw,41px);line-height:.9;font-weight:500;text-transform:uppercase}
@@ -116,8 +116,7 @@ footer .cr{color:var(--ember)}
 </nav>
 
 <header class="hero" id="top">
-  <h1>Asking the right questions in <span class="hl">the age of AI</span></h1>
-  <p class="h1 front" aria-hidden="true">Asking the right questions in <span class="hl">the age of AI</span></p>
+  <h1>Asking the right<br>questions in<br><span class="hl">the age of AI</span></h1>
   <div class="ppl">
     <img class="sk" src="sujith.webp" alt="Sujith Kumar">
     <img class="ss" src="suresh.webp" alt="Suresh Sambandam">
