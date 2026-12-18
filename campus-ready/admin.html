@@ -22,6 +22,10 @@ th,td{border:1px solid #ead8cc;padding:6px 8px;text-align:left;vertical-align:to
 tr.tgt td{background:#fff1e3}tr.tgt td:nth-last-child(2){font-weight:700;color:#b54300}
 th{background:#3a0f3a;color:#fef4ea;position:sticky;top:0}
 #err{color:#b3123f;font-weight:700}
+select{font:inherit;padding:10px 14px;border-radius:10px;border:2px solid #ead8cc;background:#fff}
+.send{background:#fff;border:1px solid #ead8cc;border-radius:14px;padding:12px 14px}
+#sendinfo{font-weight:700}
+.send[hidden]{display:none}
 .scroll{overflow:auto;max-height:70vh}
 </style>
 </head>
@@ -33,6 +37,15 @@ th{background:#3a0f3a;color:#fef4ea;position:sticky;top:0}
     <button id="load">Load</button>
     <button id="xlsx" class="ghost" disabled>Download Excel</button>
     <span id="err"></span>
+  </div>
+  <div class="row send" id="send" hidden>
+    <b>Send messages to</b>
+    <select id="who"><option value="new">New since last mark</option><option value="all">Everyone</option></select>
+    <button id="cpn" class="ghost">Copy numbers</button>
+    <button id="cpe" class="ghost">Copy emails</button>
+    <button id="vcf" class="ghost">Download contacts (.vcf)</button>
+    <button id="mark">Mark these as sent</button>
+    <span id="sendinfo"></span>
   </div>
   <div class="kpis" id="kpis"></div>
   <div class="scroll"><table id="tbl"></table></div>
@@ -56,6 +69,7 @@ async function load(){
   sessionStorage.setItem('crp', passEl.value);
   err.textContent = ''; rows = data.map(r => ({...r, created_at: ist(r.created_at)}));
   document.getElementById('xlsx').disabled = !rows.length;
+  $('send').hidden = !rows.length; info();
   const count = k => rows.filter(r => r.role === k).length;
   const colleges = new Set(rows.map(r => r.college.trim().toLowerCase())).size;
   document.getElementById('kpis').innerHTML = [['Total',rows.length],['Colleges',colleges],['Students',count('Student')],
@@ -66,6 +80,36 @@ async function load(){
   document.getElementById('tbl').innerHTML = '<tr>' + COLS.map(c => `<th>${c[1]}</th>`).join('') + '</tr>' +
     rows.slice().reverse().map(r => (r.target_college ? '<tr class="tgt">' : '<tr>') + COLS.map(c => `<td>${esc(r[c[0]])}</td>`).join('') + '</tr>').join('');
 }
+const $ = id => document.getElementById(id);
+const marked = () => +(localStorage.getItem('cr-sent-id') || 0);
+const picked = () => $('who').value === 'all' ? rows : rows.filter(r => r.id > marked());
+const phone = m => { const d = String(m || '').replace(/\D/g, ''); return d.length === 10 ? '+91' + d : (d.length === 12 && d.startsWith('91') ? '+' + d : '+' + d); };
+function info(extra){
+  const n = picked().length, m = marked();
+  const last = m ? rows.find(r => r.id === m) : null;
+  $('sendinfo').textContent = (extra ? extra + ' · ' : '') + n + ' people' + ($('who').value === 'new' ? (last ? ' registered after ' + last.full_name + ' (' + last.created_at + ')' : ' (nothing marked yet, so everyone)') : '');
+}
+async function copy(text, what){
+  const n = picked().length; if (!n) return info('Nobody to send to');
+  try { await navigator.clipboard.writeText(text); info('Copied ' + n + ' ' + what); }
+  catch { prompt('Copy these ' + what, text); }
+}
+$('who').onchange = () => info();
+$('cpn').onclick = () => copy([...new Set(picked().map(r => phone(r.mobile)))].join('\n'), 'numbers');
+$('cpe').onclick = () => copy([...new Set(picked().map(r => r.email.trim().toLowerCase()))].join(', '), 'emails');
+$('vcf').onclick = () => {
+  const list = picked(); if (!list.length) return info('Nobody to send to');
+  const v = list.map(r => ['BEGIN:VCARD','VERSION:3.0','FN:CR27 ' + r.full_name.replace(/[\r\n;,]/g,' '),
+    'ORG:' + r.college.replace(/[\r\n;,]/g,' '),'TEL;TYPE=CELL:' + phone(r.mobile),'EMAIL:' + r.email,'END:VCARD'].join('\r\n')).join('\r\n');
+  const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], {type:'text/vcard'}));
+  a.download = 'Campus Ready contacts ' + new Date().toISOString().slice(0,10) + '.vcf'; a.click();
+  info('Downloaded ' + list.length + ' contacts');
+};
+$('mark').onclick = () => {
+  const list = picked(); if (!list.length) return info('Nothing new to mark');
+  localStorage.setItem('cr-sent-id', Math.max(...list.map(r => r.id))); $('who').value = 'new'; info('Marked ' + list.length + ' as sent');
+};
+
 document.getElementById('load').onclick = load;
 passEl.addEventListener('keydown', e => { if (e.key === 'Enter') load(); });
 if (passEl.value) load();
