@@ -53,7 +53,9 @@ select{font:inherit;padding:10px 14px;border-radius:10px;border:2px solid #ead8c
 <script src="supabase-2.119.2.js"></script>
 <script src="xlsx.full.min.js"></script>
 <script>
-const sb = supabase.createClient('https://ezjxrycqdiysjuesgmhe.supabase.co','sb_publishable_tSYfsgZl0T-98EF54ZXN-Q_H9W-UQ6J',{auth:{persistSession:false}});
+const timedFetch = (url, opts = {}) => { const ac = new AbortController(); const t = setTimeout(() => ac.abort(), 20000);
+  return fetch(url, { ...opts, signal: ac.signal }).finally(() => clearTimeout(t)); };
+const sb = supabase.createClient('https://ezjxrycqdiysjuesgmhe.supabase.co','sb_publishable_tSYfsgZl0T-98EF54ZXN-Q_H9W-UQ6J',{auth:{persistSession:false},global:{fetch:timedFetch}});
 const COLS = [['created_at','Registered at (IST)'],['full_name','Name'],['role','Role'],['college','College'],['district','District'],
   ['dept_year','Designation (dept for older rows)'],['mobile','Mobile'],['email','Email'],['question','Question for Sujith'],['heard_from','Heard from'],['source','Source link'],['target_college','Target college'],['target_wave','Wave']];
 let rows = [];
@@ -62,9 +64,14 @@ const ist = t => new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
 const passEl = document.getElementById('pass');
 passEl.value = sessionStorage.getItem('crp') || '';
 
+let loading = false;
 async function load(){
+  if (loading) return; loading = true;
   const err = document.getElementById('err'); err.textContent = 'Loading…';
-  const { data, error } = await sb.rpc('campus_ready_registrations', { pass: passEl.value });
+  let data, error;
+  try { ({ data, error } = await sb.rpc('campus_ready_registrations', { pass: passEl.value })); }
+  catch (e) { error = { message: 'no connection (' + e.message + ')' }; }
+  loading = false;
   if (error) { err.textContent = /passcode/.test(error.message) ? 'Wrong passcode.' : 'Could not load: ' + error.message; return; }
   sessionStorage.setItem('crp', passEl.value);
   err.textContent = ''; rows = data.map(r => ({...r, created_at: ist(r.created_at)}));
@@ -102,7 +109,7 @@ $('vcf').onclick = () => {
   const v = list.map(r => ['BEGIN:VCARD','VERSION:3.0','FN:CR27 ' + r.full_name.replace(/[\r\n;,]/g,' '),
     'ORG:' + r.college.replace(/[\r\n;,]/g,' '),'TEL;TYPE=CELL:' + phone(r.mobile),'EMAIL:' + r.email,'END:VCARD'].join('\r\n')).join('\r\n');
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([v], {type:'text/vcard'}));
-  a.download = 'Campus Ready contacts ' + new Date().toISOString().slice(0,10) + '.vcf'; a.click();
+  a.download = 'Campus Ready contacts ' + new Date().toISOString().slice(0,10) + '.vcf'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   info('Downloaded ' + list.length + ' contacts');
 };
 $('mark').onclick = () => {
