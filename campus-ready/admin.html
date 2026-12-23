@@ -55,7 +55,7 @@ select{font:inherit;padding:10px 14px;border-radius:10px;border:2px solid #ead8c
 <script>
 const sb = supabase.createClient('https://ezjxrycqdiysjuesgmhe.supabase.co','sb_publishable_tSYfsgZl0T-98EF54ZXN-Q_H9W-UQ6J',{auth:{persistSession:false}});
 const COLS = [['created_at','Registered at (IST)'],['full_name','Name'],['role','Role'],['college','College'],['district','District'],
-  ['dept_year','Dept and year'],['mobile','Mobile'],['email','Email'],['question','Question for Sujith'],['heard_from','Heard from'],['source','Source link'],['target_college','Target college'],['target_wave','Wave']];
+  ['dept_year','Designation (dept for older rows)'],['mobile','Mobile'],['email','Email'],['question','Question for Sujith'],['heard_from','Heard from'],['source','Source link'],['target_college','Target college'],['target_wave','Wave']];
 let rows = [];
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const ist = t => new Date(t).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'});
