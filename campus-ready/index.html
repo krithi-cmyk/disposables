@@ -279,18 +279,27 @@ const qs = new URLSearchParams(location.search).get('src');
 if (qs && C.cleanSource(qs)) sessionStorage.setItem('crsrc', C.cleanSource(qs));
 const src = sessionStorage.getItem('crsrc') || null;
 
-document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent(
-  'Free webinar: Higher Ed and AI: Challenges and Opportunities (Campus Ready 2027). With Suresh Sambandam and Sujith Kumar, Thu 21 Jan, 11 am IST. For college leaders. Register: ' + here + '?src=friend');
+// WhatsApp-friendly invite: *bold* title, one fact per line, link last on its own line.
+const shareText = [
+  '*Higher Ed and AI: Challenges and Opportunities*',
+  'Free webinar for college leaders · Campus Ready 2027',
+  '',
+  'Date: Thursday, 21 January 2027',
+  'Time: 11:00 am to 12:15 pm IST',
+  'Speakers: Suresh Sambandam (Kissflow) and Sujith Kumar (Maatram Foundation)',
+  '',
+  'Register free:'].join('\n');
+const shareUrl = here + '?src=friend';
+document.getElementById('share').href = 'https://wa.me/?text=' + encodeURIComponent(shareText + '\n' + shareUrl);
 document.getElementById('cal').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE'
   + '&text=' + encodeURIComponent('DreamDaa Webinar: Higher Ed and AI: Challenges and Opportunities')
   + '&dates=20270121T053000Z/20270121T064500Z'
   + '&details=' + encodeURIComponent('Joining link comes on WhatsApp and email. ' + here);
 
-const shareText = 'Free webinar: Higher Ed and AI: Challenges and Opportunities (Campus Ready 2027). With Suresh Sambandam and Sujith Kumar, Thu 21 Jan, 11 am IST. For college leaders.';
 document.querySelectorAll('.shr').forEach(b => b.addEventListener('click', async () => {
-  const url = here + '?src=friend';
-  if (navigator.share) { try { await navigator.share({ title: 'Campus Ready 2027', text: shareText, url }); return; } catch (e) { if (e.name === 'AbortError') return; } }
-  window.open('https://wa.me/?text=' + encodeURIComponent(shareText + ' Register: ' + url), '_blank', 'noopener');
+  // Text and link in one string: some apps (WhatsApp on Android) drop the separate url field.
+  if (navigator.share) { try { await navigator.share({ text: shareText + '\n' + shareUrl }); return; } catch (e) { if (e.name === 'AbortError') return; } }
+  window.open('https://wa.me/?text=' + encodeURIComponent(shareText + '\n' + shareUrl), '_blank', 'noopener');
 }));
 
 const say = (t, bad) => { msg.textContent = t; msg.className = bad ? 'err' : ''; };
